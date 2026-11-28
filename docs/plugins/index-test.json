@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-11-13T08:01:50Z",
+  "generated": "2026-11-28T15:03:03Z",
   "plugins_page": "https://slidemage.org/plugins/",
   "plugins": [
     {
@@ -100,6 +100,16 @@
       ],
       "releases": [
         {
+          "version": "1.0.3",
+          "api_version": 1,
+          "requires_slidemage": ">=1.0",
+          "url": "https://github.com/SlideMage/slidemage-plugin-ollama/releases/download/v1.0.3/ollama-1.0.3.smplugin",
+          "sha256": "0ed342d743a1379a5567c0c3ace3b22187631b823f4b4a7b1281f3a9ba753854",
+          "size": 32275,
+          "published": "2026-11-28",
+          "notes_url": "https://github.com/SlideMage/slidemage-plugin-ollama/releases/tag/v1.0.3"
+        },
+        {
           "version": "1.0.2",
           "api_version": 1,
           "requires_slidemage": ">=9.1",
@@ -148,6 +158,16 @@
         "The CAMPUSonline server of the linked course"
       ],
       "releases": [
+        {
+          "version": "1.0.3",
+          "api_version": 1,
+          "requires_slidemage": ">=1.0",
+          "url": "https://github.com/SlideMage/slidemage-plugin-campusonline/releases/download/v1.0.3/campusonline-1.0.3.smplugin",
+          "sha256": "dbf5fb3f99f694752a28df917db9d15f888d08cf05fcd51db2cf74766556bbb8",
+          "size": 32890,
+          "published": "2026-11-28",
+          "notes_url": "https://github.com/SlideMage/slidemage-plugin-campusonline/releases/tag/v1.0.3"
+        },
         {
           "version": "1.0.2",
           "api_version": 1,

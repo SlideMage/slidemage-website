@@ -56,6 +56,25 @@
       "published": "2026-11-04",
       "sha256": "4951787ccfe38044a65b75642fe4cd22377732717da00efa357749213b72c1bb",
       "size": 32881
+    },
+    "1.0.3": {
+      "first_seen": "2026-11-28",
+      "manifest": {
+        "api_version": 1,
+        "license": "GPL-3.0-or-later",
+        "name": "CampusOnline",
+        "needs": [
+          "A CAMPUSonline course page"
+        ],
+        "network": [
+          "The CAMPUSonline server of the linked course"
+        ],
+        "requires_slidemage": ">=1.0",
+        "summary": "Course links, admin slides and session-aware rendering for CAMPUSonline courses."
+      },
+      "published": "2026-11-28",
+      "sha256": "dbf5fb3f99f694752a28df917db9d15f888d08cf05fcd51db2cf74766556bbb8",
+      "size": 32890
     }
   },
   "claude": {
@@ -279,6 +298,25 @@
       },
       "published": "2026-11-03",
       "sha256": "986daa73d02e656ab8cd98aad089784669437ff0564e85054923d72fd46ad0c6",
+      "size": 32275
+    },
+    "1.0.3": {
+      "first_seen": "2026-11-28",
+      "manifest": {
+        "api_version": 1,
+        "license": "GPL-3.0-or-later",
+        "name": "Ollama",
+        "needs": [
+          "Ollama installed"
+        ],
+        "network": [
+          "The Ollama server you set (by default on this computer)"
+        ],
+        "requires_slidemage": ">=1.0",
+        "summary": "Local AI models through Ollama: nothing leaves your computer."
+      },
+      "published": "2026-11-28",
+      "sha256": "0ed342d743a1379a5567c0c3ace3b22187631b823f4b4a7b1281f3a9ba753854",
       "size": 32275
     }
   },

@@ -11,13 +11,13 @@
 
 - Ollama installed
 
-Works with SlideMage &gt;=9.1.
+Works with SlideMage &gt;=1.0.
 
 ## Installing
 
 In SlideMage: **Settings → Plugins** or **Help → Plugins…**.
 
-By hand: download [Ollama 1.0.2](https://github.com/SlideMage/slidemage-plugin-ollama/releases/download/v1.0.2/ollama-1.0.2.smplugin) (32 kB), then choose **Settings → Plugins → Install from file…**.
+By hand: download [Ollama 1.0.3](https://github.com/SlideMage/slidemage-plugin-ollama/releases/download/v1.0.3/ollama-1.0.3.smplugin) (32 kB), then choose **Settings → Plugins → Install from file…**.
 
 ## About this plugin
 
@@ -45,11 +45,18 @@ and `localhost` always connect directly. An HTTP proxy can see requests sent to 
 
 | Version | SlideMage | Released | Download |
 |---|---|---|---|
+| 1.0.3 | &gt;=1.0 | 2026-11-28 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-ollama/releases/download/v1.0.3/ollama-1.0.3.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-ollama/releases/tag/v1.0.3) |
 | 1.0.2 | &gt;=9.1 | 2026-11-03 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-ollama/releases/download/v1.0.2/ollama-1.0.2.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-ollama/releases/tag/v1.0.2) |
 | 1.0.1 | &gt;=9.1 | 2026-10-29 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-ollama/releases/download/v1.0.1/ollama-1.0.1.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-ollama/releases/tag/v1.0.1) |
 | 1.0.0 | &gt;=9.1 | 2026-10-29 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-ollama/releases/download/v1.0.0/ollama-1.0.0.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-ollama/releases/tag/v1.0.0) |
 
 ## Changelog
+
+### v1.0.3
+
+*2026-11-29 · SlideMage 1.0*
+
+The plugin now states the SlideMage it needs as "&gt;=1.0", in the current numbering, instead of the numbering from before SlideMage v0.11.0; SlideMage from v1.0.1 on reads that old form as the version it names and would turn the plugin off. Nothing else changes.
 
 ### v1.0.2
 

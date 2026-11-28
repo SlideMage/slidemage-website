@@ -11,13 +11,13 @@
 
 - A CAMPUSonline course page
 
-Works with SlideMage &gt;=9.0.
+Works with SlideMage &gt;=1.0.
 
 ## Installing
 
 In SlideMage: **Settings → Plugins** or **Help → Plugins…**.
 
-By hand: download [CampusOnline 1.0.2](https://github.com/SlideMage/slidemage-plugin-campusonline/releases/download/v1.0.2/campusonline-1.0.2.smplugin) (32 kB), then choose **Settings → Plugins → Install from file…**.
+By hand: download [CampusOnline 1.0.3](https://github.com/SlideMage/slidemage-plugin-campusonline/releases/download/v1.0.3/campusonline-1.0.3.smplugin) (32 kB), then choose **Settings → Plugins → Install from file…**.
 
 ## About this plugin
 
@@ -42,11 +42,18 @@ background renders read that file and never contact the server.
 
 | Version | SlideMage | Released | Download |
 |---|---|---|---|
+| 1.0.3 | &gt;=1.0 | 2026-11-28 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-campusonline/releases/download/v1.0.3/campusonline-1.0.3.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-campusonline/releases/tag/v1.0.3) |
 | 1.0.2 | &gt;=9.0 | 2026-11-04 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-campusonline/releases/download/v1.0.2/campusonline-1.0.2.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-campusonline/releases/tag/v1.0.2) |
 | 1.0.1 | &gt;=9.0 | 2026-10-30 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-campusonline/releases/download/v1.0.1/campusonline-1.0.1.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-campusonline/releases/tag/v1.0.1) |
 | 1.0.0 | &gt;=9.0 | 2026-10-29 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-campusonline/releases/download/v1.0.0/campusonline-1.0.0.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-campusonline/releases/tag/v1.0.0) |
 
 ## Changelog
+
+### v1.0.3
+
+*2026-11-29 · SlideMage's spacing and SlideMage 1.0*
+
+The lecturer list's gap comes from the theme's spacing steps instead of a fixed number; it looks the same. The plugin now states the SlideMage it needs as "&gt;=1.0", in the current numbering, instead of the numbering from before SlideMage v0.11.0; SlideMage from v1.0.1 on reads that old form as the version it names and would turn the plugin off.
 
 ### v1.0.2
 
