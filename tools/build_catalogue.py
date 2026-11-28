@@ -83,6 +83,11 @@ VERSION_RE = re.compile(r"^\d+\.\d+\.\d+$")
 TAG_RE = re.compile(r"^v(\d+\.\d+\.\d+)$")
 RANGE_RE = re.compile(r"^(>=|<=|==|<|>)\s*\d+(\.\d+){0,2}(\s*,\s*(>=|<=|==|<|>)\s*\d+(\.\d+){0,2})*$")
 REPO_RE = re.compile(r"^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$")
+# SlideMage numbered its versions 2.x to 10.x before v0.11.0 and reads such a first part as 0.x (">=9.0" is 0.9).
+# From SlideMage v1.0.0 on (2026-11-28) a release must use the current numbering, or a range like ">=2.0" would
+# be read as 0.2 once a real SlideMage 2 exists; releases published before keep their old ranges.
+OLD_SCHEME_FROM = "2026-11-28"
+OLD_SCHEME_FIRST = re.compile(r"(?:>=|<=|==|<|>)\s*(\d+)")
 COMPILED = (".pyc", ".pyo", ".so", ".pyd", ".dll", ".dylib", ".exe")
 ICONS = ("website/icon.svg", "website/icon.png")
 PNG = b"\x89PNG\r\n\x1a\n"
@@ -225,6 +230,11 @@ def load_registry(text: str, table: str = "plugin") -> list[dict]:
         if not (isinstance(yanked, list) and all(isinstance(v, str) and VERSION_RE.match(v) for v in yanked)):
             raise RegistryError(f"{pid}: yanked must be a list of versions")
     return entries
+
+
+def old_scheme(span: str) -> bool:
+    """True when a requires_slidemage range names a version in the numbering before v0.11.0 (first part 2 to 10)."""
+    return any(2 <= int(first) <= 10 for first in OLD_SCHEME_FIRST.findall(span))
 
 
 def check_text(manifest: dict, key: str, longest: int, problems: list[str]) -> None:
@@ -602,6 +612,10 @@ def pin_new(entry: dict, version: str, release: dict, assets: dict, gh: GitHub, 
             report.add("refused", who, version, f"the .sha256 asset says {expected}, the asset hashes to {digest}")
             return None
     manifest, problems = kind.inspect(data, pid, version)
+    if (not problems and release["published_at"][:10] >= OLD_SCHEME_FROM
+            and old_scheme(manifest.get("requires_slidemage", ""))):
+        problems = [f"requires_slidemage {manifest['requires_slidemage']!r} uses SlideMage's numbering before v0.11.0 "
+                    "(a first part of 2 to 10, read as 0.x): write the current version, such as \">=1.0\""]
     if problems:
         report.add("refused", who, version, "; ".join(problems))
         return None
