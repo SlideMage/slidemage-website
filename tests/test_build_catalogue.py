@@ -41,7 +41,8 @@ class FakeGitHub:
     def __init__(self):
         self.repos, self.files, self.urls = {}, {}, {}
 
-    def release(self, repo, tag, assets, draft=False, prerelease=False, material=True):
+    def release(self, repo, tag, assets, draft=False, prerelease=False, material=True,
+                published="2026-10-26T10:00:00Z"):
         if material:
             self.files[(repo, tag, "README.md")] = README.encode()
             self.files[(repo, tag, "CHANGELOG.md")] = CHANGELOG.encode()
@@ -52,7 +53,7 @@ class FakeGitHub:
             entries.append({"name": name, "size": len(data), "browser_download_url": url})
         self.repos.setdefault(repo, []).append({
             "tag_name": tag, "draft": draft, "prerelease": prerelease, "assets": entries,
-            "published_at": "2026-10-26T10:00:00Z", "html_url": f"https://github.com/{repo}/releases/tag/{tag}"})
+            "published_at": published, "html_url": f"https://github.com/{repo}/releases/tag/{tag}"})
 
     def releases(self, repo):
         if repo not in self.repos:
@@ -313,3 +314,26 @@ def test_raw_html_layout_in_a_readme_keeps_its_text_and_shows_no_tags():
 
 def test_plugin_fields_cannot_inject_markup():
     assert bc.pages.inline("<img src=x> [a](b) {: x}") == r"&lt;img src=x&gt; \[a\](b) &#123;: x&#125;"
+
+
+@pytest.mark.parametrize("requires, published, listed", [
+    (">=9.0", "2026-11-27T23:00:00Z", True),     # before SlideMage 1.0: the old range stays
+    (">=9.0", "2026-11-28T10:00:00Z", False),    # from 1.0 on: refused
+    (">=0.17, <10", "2026-12-01T10:00:00Z", False),
+    (">=1.0", "2026-12-01T10:00:00Z", True),
+    (">=0.18.8", "2026-12-01T10:00:00Z", True),
+    (">=1.2, <2", "2026-12-01T10:00:00Z", False),  # SlideMage 1.x still reads <2 as <0.2: never satisfiable
+    (">=1.2, <1.9", "2026-12-01T10:00:00Z", True),
+])
+def test_releases_from_slidemage_1_0_on_must_use_the_current_numbering(site, requires, published, listed):
+    gh = FakeGitHub()
+    gh.release("o/hello", "v0.1.0", {"hello-0.1.0.smplugin": smplugin(requires_slidemage=requires)},
+               published=published)
+    registry(site, HELLO)
+    bc.main([], gh)
+    assert bool(catalogue(site)["plugins"]) is listed
+
+
+def test_old_scheme_reads_the_first_part_of_every_bound():
+    assert bc.old_scheme(">=9.0") and bc.old_scheme(">=0.17, <10") and bc.old_scheme("==2")
+    assert not bc.old_scheme(">=1.0") and not bc.old_scheme(">=0.9, <1.5") and not bc.old_scheme(">=11.0")
