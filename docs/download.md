@@ -3,6 +3,8 @@
 SlideMage is free software for Windows and Linux. These links always give you the
 [latest release](https://github.com/SlideMage/SlideMage/releases/latest).
 
+<!-- slidemage-release -->
+
 ## Install
 
 The installers set up SlideMage for you, together with what it needs to compile slides: a LaTeX distribution

@@ -30,6 +30,9 @@ theme:
         icon: material/brightness-7
         name: Light mode
 
+hooks:
+  - tools/release_version.py
+
 markdown_extensions:
   - admonition
   - attr_list
