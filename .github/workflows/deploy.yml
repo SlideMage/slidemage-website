@@ -3,6 +3,8 @@ name: Deploy site
 on:
   push:
     branches: [main]
+  repository_dispatch:
+    types: [slidemage-release]   # SlideMage's release workflow, after a release is complete (not betas)
   workflow_dispatch:
   workflow_call:   # by build-catalogue.yml after it commits; its pushes don't trigger this workflow
 
@@ -27,6 +29,8 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: mkdocs build --strict
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # the download page reads the newest SlideMage release
       - name: Publish the catalogue schema at its $id
         run: |
           path=$(jq -r '."$id"' schema/plugins-index.schema.json | sed -E 's#^https://[^/]+/##')
