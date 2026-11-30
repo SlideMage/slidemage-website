@@ -3,8 +3,8 @@ name: Deploy site
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "17 4 * * *"   # a new SlideMage release shows on the download page within a day
+  repository_dispatch:
+    types: [slidemage-release]   # SlideMage's release workflow, after a release is complete (not betas)
   workflow_dispatch:
   workflow_call:   # by build-catalogue.yml after it commits; its pushes don't trigger this workflow
 
