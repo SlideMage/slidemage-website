@@ -97,6 +97,15 @@ REGISTRY_KEYS = {"id", "repository", "maintainer", "recommended", "releases", "y
 MANIFEST_KEYS = ("name", "summary", "license", "needs", "network", "api_version", "requires_slidemage")
 THEME_MANIFEST_KEYS = ("name", "summary", "license", "requires_slidemage", "layout")
 CITATION_MANIFEST_KEYS = ("name", "summary", "license", "requires_slidemage")
+# What a package needs from the TeX distribution (all kinds) and as programs (plugins only), optional in every
+# manifest. The catalogue copies them from the newest release, so the app can name them before it downloads anything.
+# The rules are the app's (src/slidemage/tex_needs.py): what the app would refuse is refused here.
+NEEDS_TEX, NEEDS_PROGRAMS = "needs_tex", "needs_programs"
+NEEDS_FILE_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+-]{0,99}\.[A-Za-z0-9]{1,10}$")
+NEEDS_PACKAGE_RE = re.compile(r"^[a-z0-9][a-z0-9.+_-]{0,79}$")
+NEEDS_PROGRAM_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$")
+NEEDS_NAME_KEYS = ("package", "miktex", "texlive", "debian", "fedora")
+NEEDS_MAX = 64
 # Only a theme's template and its own layout profile may be TeX code: an installed theme sits on TeX's search path
 # ahead of the TeX distribution, so a .sty in it would replace a package of the same name for every deck.
 TEX_CODE = (".tex", ".sty", ".cls", ".lua", ".def", ".cfg", ".fd", ".clo", ".ltx", ".dtx", ".ins")
@@ -243,6 +252,52 @@ def check_text(manifest: dict, key: str, longest: int, problems: list[str]) -> N
         problems.append(f"{key} must be text of 1 to {longest} characters")
 
 
+def check_needs(manifest: dict, problems: list[str], programs: bool) -> None:
+    """The problems of a manifest's needs_tex and needs_programs, as the app's tex_needs.from_manifest sees them.
+    `programs` False (themes, citation formats) refuses needs_programs."""
+    if NEEDS_TEX in manifest:
+        value = manifest[NEEDS_TEX]
+        if not isinstance(value, list) or len(value) > NEEDS_MAX:
+            problems.append(f"needs_tex must be a list of at most {NEEDS_MAX} entries like "
+                            '{file = "x.sty", package = "x"}')
+        else:
+            for item in value:
+                file = item.get("file") if isinstance(item, dict) else None
+                if not isinstance(file, str) or not NEEDS_FILE_RE.match(file):
+                    problems.append("needs_tex: each entry needs file, one TeX file's name such as biblatex-chicago.sty")
+                    continue
+                names = [item.get(key, "") for key in NEEDS_NAME_KEYS]
+                valid = all(isinstance(name, str) and (not name or NEEDS_PACKAGE_RE.match(name)) for name in names)
+                if not valid or not item.get("package"):
+                    problems.append(f"needs_tex ({item['file']}): package (the CTAN name) and the other names must "
+                                    "be package names: lowercase letters, digits, . + _ -")
+                if not isinstance(item.get("optional", False), bool):
+                    problems.append(f"needs_tex ({item['file']}): optional must be true or false")
+    if NEEDS_PROGRAMS in manifest:
+        value = manifest[NEEDS_PROGRAMS]
+        if not programs:
+            problems.append("needs_programs belongs to plugin.toml: TeX code cannot start a program")
+        elif (not isinstance(value, list) or len(value) > NEEDS_MAX
+              or not all(isinstance(name, str) and NEEDS_PROGRAM_RE.match(name) for name in value)):
+            problems.append(f"needs_programs must be a list of at most {NEEDS_MAX} program names, such as "
+                            '["pandoc"]')
+
+
+def needs_fields(manifest: dict) -> dict:
+    """The needs keys of a pinned manifest as catalogue entry fields: only the keys the schema knows, empty names
+    left out; nothing when the manifest declares none."""
+    fields = {}
+    if manifest.get(NEEDS_TEX):
+        fields[NEEDS_TEX] = [
+            {"file": item["file"],
+             **{key: item[key] for key in NEEDS_NAME_KEYS if item.get(key)},
+             **({"optional": True} if item.get("optional") else {})}
+            for item in manifest[NEEDS_TEX]]
+    if manifest.get(NEEDS_PROGRAMS):
+        fields[NEEDS_PROGRAMS] = list(manifest[NEEDS_PROGRAMS])
+    return fields
+
+
 def check_manifest(manifest: dict, pid: str, version: str) -> list[str]:
     """What is wrong with a plugin.toml; empty when nothing is."""
     problems = []
@@ -271,6 +326,7 @@ def check_manifest(manifest: dict, pid: str, version: str) -> list[str]:
         lines = manifest.get(key)
         if not isinstance(lines, list) or not all(isinstance(s, str) and 1 <= len(s) <= 120 for s in lines):
             problems.append(f"{key} must be a list of lines of 1 to 120 characters")
+    check_needs(manifest, problems, programs=True)
     return problems
 
 
@@ -315,6 +371,7 @@ def check_theme_manifest(manifest: dict, tid: str, version: str) -> list[str]:
     layout = manifest.get("layout")
     if not isinstance(layout, str) or not LAYOUT_RE.match(layout):
         problems.append("layout must be fira, lmsans, lmroman or the name of the package's own layout profile")
+    check_needs(manifest, problems, programs=False)
     return problems
 
 
@@ -411,6 +468,7 @@ def check_citation_manifest(manifest: dict, cid: str, version: str) -> list[str]
     homepage = manifest.get("homepage")
     if not isinstance(homepage, str) or not homepage.startswith(("https://", "http://")):
         problems.append("homepage must be an http or https URL")
+    check_needs(manifest, problems, programs=False)
     return problems
 
 
@@ -622,7 +680,8 @@ def pin_new(entry: dict, version: str, release: dict, assets: dict, gh: GitHub, 
     if previews is not None:
         previews[version] = kind.preview(data, pid, version, report)
     return {"sha256": digest, "size": len(data), "published": release["published_at"][:10], "first_seen": today,
-            "manifest": {key: manifest[key] for key in kind.keys}}
+            "manifest": {**{key: manifest[key] for key in kind.keys},
+                         **{key: manifest[key] for key in (NEEDS_TEX, NEEDS_PROGRAMS) if key in manifest}}}
 
 
 def fetch_icon(entry: dict, tag: str, gh: GitHub, report: Report) -> tuple[str, bytes] | None | bool:
@@ -709,6 +768,7 @@ def build(registry: list[dict], gh: GitHub, pins: dict, previous: dict[str, dict
             "recommended": entry.get("recommended", False),
             "needs": manifest["needs"],
             "network": manifest["network"],
+            **needs_fields(manifest),
             "releases": [release for release, _ in listed],
             "_hidden": entry.get("hidden", False),
             "_repository": entry["repository"],
@@ -759,6 +819,7 @@ def build_themes(registry: list[dict], gh: GitHub, pins: dict, previous: dict[st
             "maintainer": entry["maintainer"],
             "recommended": entry.get("recommended", False),
             "layout": manifest["layout"],
+            **needs_fields(manifest),
             "releases": [release for release, _ in listed],
             "_hidden": entry.get("hidden", False),
         }
@@ -805,6 +866,7 @@ def build_citations(registry: list[dict], gh: GitHub, pins: dict, previous: dict
             "license": manifest["license"],
             "maintainer": entry["maintainer"],
             "recommended": entry.get("recommended", False),
+            **needs_fields(manifest),
             "releases": [release for release, _ in listed],
             "_hidden": entry.get("hidden", False),
         }
@@ -821,11 +883,11 @@ def build_citations(registry: list[dict], gh: GitHub, pins: dict, previous: dict
 def catalogue(plugins: list[dict], site_url: str, now: str, hidden: bool, themes: list[dict] = (),
              citations: list[dict] = ()) -> dict:
     keys = ("id", "name", "summary", "homepage", "source", "icon", "license", "maintainer", "recommended",
-            "needs", "network", "releases")
+            "needs", "network", "needs_tex", "needs_programs", "releases")
     theme_keys = ("id", "name", "summary", "homepage", "source", "preview", "license", "maintainer", "recommended",
-                  "layout", "releases")
+                  "layout", "needs_tex", "releases")
     citation_keys = ("id", "name", "summary", "homepage", "source", "preview", "license", "maintainer",
-                     "recommended", "releases")
+                     "recommended", "needs_tex", "releases")
     doc = {
         "schema": 1,
         "generated": now,

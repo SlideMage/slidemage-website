@@ -5,7 +5,7 @@ plugin pages are (plugin_pages.defuse).
 from __future__ import annotations
 
 import plugin_pages as pages
-from plugin_pages import _range, changelog, defuse, inline, readme_body
+from plugin_pages import _range, changelog, defuse, inline, readme_body, tex_needs
 
 # The house format is built in, not a package: it is not in the catalogue (its id is reserved), and its page,
 # docs/citations/default/, is hand-written. Only its card is generated here, first on the page.
@@ -29,7 +29,11 @@ def page(citation: dict, material: dict, repo: str) -> str:
         lines += [f"![The reference list of {name} on a slide](preview.png){{ loading=lazy }}", ""]
     lines += ['!!! success "Nothing leaves your computer"',
               "    A citation format is a TeX file; it contains no program and contacts no network service.", "",
-              f"Works with SlideMage {_range(newest['requires_slidemage'])}.", "", "## Installing", "",
+              f"Works with SlideMage {_range(newest['requires_slidemage'])}.", ""]
+    needs = tex_needs(citation)
+    if needs:
+        lines += ["## Requirements", "", *needs, ""]
+    lines += ["## Installing", "",
               "In SlideMage: **Settings → Plugins → Citation formats → Add from GitHub…**, "
               f"and type `{inline(repo)}`.", "",
               f"By hand: download [{name} {newest['version']}]({newest['url']}) "
