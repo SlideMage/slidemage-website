@@ -14,6 +14,25 @@
   "$defs": {
     "https": {"type": "string", "format": "uri", "pattern": "^https://"},
     "lines": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 120}},
+    "needs_tex": {
+      "type": "array", "maxItems": 64,
+      "items": {
+        "type": "object",
+        "required": ["file", "package"],
+        "properties": {
+          "file": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]{0,99}\\.[A-Za-z0-9]{1,10}$"},
+          "package": {"$ref": "#/$defs/package"},
+          "miktex": {"$ref": "#/$defs/package"},
+          "texlive": {"$ref": "#/$defs/package"},
+          "debian": {"$ref": "#/$defs/package"},
+          "fedora": {"$ref": "#/$defs/package"},
+          "optional": {"type": "boolean"}
+        }
+      }
+    },
+    "needs_programs": {"type": "array", "maxItems": 64,
+                       "items": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$"}},
+    "package": {"type": "string", "pattern": "^[a-z0-9][a-z0-9.+_-]{0,79}$"},
     "plugin": {
       "type": "object",
       "required": ["id", "name", "summary", "homepage", "source", "license", "maintainer", "recommended",
@@ -30,6 +49,8 @@
         "recommended": {"type": "boolean"},
         "needs": {"$ref": "#/$defs/lines"},
         "network": {"$ref": "#/$defs/lines"},
+        "needs_tex": {"$ref": "#/$defs/needs_tex"},
+        "needs_programs": {"$ref": "#/$defs/needs_programs"},
         "releases": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/release"}}
       }
     },
@@ -63,6 +84,7 @@
         "maintainer": {"type": "string", "minLength": 1},
         "recommended": {"type": "boolean"},
         "layout": {"type": "string", "minLength": 1},
+        "needs_tex": {"$ref": "#/$defs/needs_tex"},
         "releases": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/theme_release"}}
       }
     },
@@ -93,6 +115,7 @@
         "license": {"type": "string", "minLength": 1},
         "maintainer": {"type": "string", "minLength": 1},
         "recommended": {"type": "boolean"},
+        "needs_tex": {"$ref": "#/$defs/needs_tex"},
         "releases": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/citation_release"}}
       }
     },

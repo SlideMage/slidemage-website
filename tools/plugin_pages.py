@@ -141,6 +141,20 @@ def _icon(plugin: dict, prefix: str, width: int) -> str:
     return f'![]({prefix}icon.{plugin["icon"].rsplit(".", 1)[1]}){{ width="{width}" }} '
 
 
+def tex_needs(entry: dict) -> list[str]:
+    """Requirement lines for the TeX packages and programs an entry declares (needs_tex, needs_programs)."""
+    lines = []
+    packages = [item["package"] for item in entry.get("needs_tex", [])]
+    if packages:
+        lines.append("- TeX packages: " + ", ".join(f"`{inline(name)}`" for name in packages)
+                     + " (SlideMage offers to install those that are missing)")
+    programs = entry.get("needs_programs", [])
+    if programs:
+        lines.append("- Programs: " + ", ".join(f"`{inline(name)}`" for name in programs)
+                     + " (install them yourself; SlideMage names those it cannot find)")
+    return lines
+
+
 def page(plugin: dict, material: dict, repo: str) -> str:
     """The Markdown of /plugins/<id>/."""
     tag, newest = material["tag"], plugin["releases"][0]
@@ -152,7 +166,7 @@ def page(plugin: dict, material: dict, repo: str) -> str:
     else:
         lines += ['!!! success "Nothing leaves your computer"', "    This plugin contacts no network service."]
     lines += ["", "## Requirements", ""]
-    lines += [f"- {inline(item)}" for item in plugin["needs"]] or ["Nothing beyond SlideMage."]
+    lines += ([f"- {inline(item)}" for item in plugin["needs"]] + tex_needs(plugin)) or ["Nothing beyond SlideMage."]
     lines += ["", f"Works with SlideMage {_range(newest['requires_slidemage'])}.", "", "## Installing", "",
               "In SlideMage: **Settings → Plugins** or **Help → Plugins…**.", "",
               f"By hand: download [{name} {newest['version']}]({newest['url']}) "
