@@ -191,6 +191,25 @@
       "published": "2026-11-07",
       "sha256": "6d5a7934af08e8be77f640710b9a9da4c67e5b6bf7a56ffa3ad8fad433e1d1fb",
       "size": 62370
+    },
+    "1.6.0": {
+      "first_seen": "2026-12-03",
+      "manifest": {
+        "api_version": 1,
+        "license": "GPL-3.0-or-later",
+        "name": "Claude",
+        "needs": [
+          "Claude Code installed and signed in, or an Anthropic API key"
+        ],
+        "network": [
+          "Anthropic: api.anthropic.com and Claude Code's own connections"
+        ],
+        "requires_slidemage": ">=1.0",
+        "summary": "Claude Code as the terminal beside the editor, and the Anthropic API for SlideMage's own AI features."
+      },
+      "published": "2026-12-03",
+      "sha256": "962ba3e8212c18dcc7c7d577e2c82d4a8bc6caea00005cb17f57d383162914a1",
+      "size": 56098
     }
   },
   "exam-forge": {

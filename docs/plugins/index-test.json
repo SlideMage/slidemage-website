@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "generated": "2026-11-28T15:03:03Z",
+  "generated": "2026-12-03T08:32:47Z",
   "plugins_page": "https://slidemage.org/plugins/",
   "plugins": [
     {
       "id": "claude",
       "name": "Claude",
-      "summary": "Claude Code and the Anthropic API as SlideMage's cloud AI.",
+      "summary": "Claude Code as the terminal beside the editor, and the Anthropic API for SlideMage's own AI features.",
       "homepage": "https://slidemage.org/plugins/claude/",
       "source": "https://github.com/SlideMage/slidemage-plugin-claude",
       "icon": "https://slidemage.org/plugins/claude/icon.svg",
@@ -20,6 +20,16 @@
         "Anthropic: api.anthropic.com and Claude Code's own connections"
       ],
       "releases": [
+        {
+          "version": "1.6.0",
+          "api_version": 1,
+          "requires_slidemage": ">=1.0",
+          "url": "https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.6.0/claude-1.6.0.smplugin",
+          "sha256": "962ba3e8212c18dcc7c7d577e2c82d4a8bc6caea00005cb17f57d383162914a1",
+          "size": 56098,
+          "published": "2026-12-03",
+          "notes_url": "https://github.com/SlideMage/slidemage-plugin-claude/releases/tag/v1.6.0"
+        },
         {
           "version": "1.2.1",
           "api_version": 1,
@@ -288,7 +298,24 @@
       "license": "LPPL-1.3c-or-later",
       "maintainer": "Stefan Palan",
       "recommended": false,
+      "needs_tex": [
+        {
+          "file": "biblatex-chicago.sty",
+          "package": "biblatex-chicago",
+          "debian": "texlive-bibtex-extra",
+          "fedora": "texlive-biblatex-chicago"
+        }
+      ],
       "releases": [
+        {
+          "version": "1.0.1",
+          "requires_slidemage": ">=0.13.0",
+          "url": "https://github.com/SlideMage/slidemage-citation-chicago/releases/download/v1.0.1/chicago-1.0.1.smcite",
+          "sha256": "be0fb1836228ef9d10c1f64ed99a5ab16d36820e751294cbe81fee6448a5b0b6",
+          "size": 73531,
+          "published": "2026-12-03",
+          "notes_url": "https://github.com/SlideMage/slidemage-citation-chicago/releases/tag/v1.0.1"
+        },
         {
           "version": "1.0.0",
           "requires_slidemage": ">=0.13.0",

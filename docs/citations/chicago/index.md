@@ -9,11 +9,15 @@ Author-date citations and a reference list after the Chicago Manual of Style, 17
 
 Works with SlideMage &gt;=0.13.0.
 
+## Requirements
+
+- TeX packages: `biblatex-chicago` (SlideMage offers to install those that are missing)
+
 ## Installing
 
 In SlideMage: **Settings → Plugins → Citation formats → Add from GitHub…**, and type `SlideMage/slidemage-citation-chicago`.
 
-By hand: download [Chicago author-date 1.0.0](https://github.com/SlideMage/slidemage-citation-chicago/releases/download/v1.0.0/chicago-1.0.0.smcite) (72 kB), then choose **Settings → Plugins → Citation formats → Add from file…**.
+By hand: download [Chicago author-date 1.0.1](https://github.com/SlideMage/slidemage-citation-chicago/releases/download/v1.0.1/chicago-1.0.1.smcite) (72 kB), then choose **Settings → Plugins → Citation formats → Add from file…**.
 
 ## Using it
 
@@ -90,9 +94,14 @@ The TeX file is LPPL-1.3c-or-later; see `LICENSE`.
 
 | Version | SlideMage | Released | Download |
 |---|---|---|---|
+| 1.0.1 | &gt;=0.13.0 | 2026-12-03 | [.smcite](https://github.com/SlideMage/slidemage-citation-chicago/releases/download/v1.0.1/chicago-1.0.1.smcite) · [notes](https://github.com/SlideMage/slidemage-citation-chicago/releases/tag/v1.0.1) |
 | 1.0.0 | &gt;=0.13.0 | 2026-11-06 | [.smcite](https://github.com/SlideMage/slidemage-citation-chicago/releases/download/v1.0.0/chicago-1.0.0.smcite) · [notes](https://github.com/SlideMage/slidemage-citation-chicago/releases/tag/v1.0.0) |
 
 ## Changelog
+
+### v1.0.1 (2026-12-03)
+
+Declares the TeX package it needs (`needs_tex`: biblatex-chicago). SlideMage 1.1.0 and later check for it when the format is installed and at every start, and offer to install it when it is missing; older versions ignore the key. The format itself is unchanged.
 
 ### v1.0.0 (2026-11-06)
 

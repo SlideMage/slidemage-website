@@ -1,6 +1,6 @@
 # Claude
 
-![](icon.svg){ width="64" } Claude Code and the Anthropic API as SlideMage's cloud AI.
+![](icon.svg){ width="64" } Claude Code as the terminal beside the editor, and the Anthropic API for SlideMage's own AI features.
 
 !!! info "What leaves your computer"
     This plugin contacts:
@@ -11,29 +11,40 @@
 
 - Claude Code installed and signed in, or an Anthropic API key
 
-Works with SlideMage &gt;=0.13.31.
+Works with SlideMage &gt;=1.0.
 
 ## Installing
 
 In SlideMage: **Settings → Plugins** or **Help → Plugins…**.
 
-By hand: download [Claude 1.2.1](https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.2.1/claude-1.2.1.smplugin) (61 kB), then choose **Settings → Plugins → Install from file…**.
+By hand: download [Claude 1.6.0](https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.6.0/claude-1.6.0.smplugin) (55 kB), then choose **Settings → Plugins → Install from file…**.
 
 ## About this plugin
 
-Claude as SlideMage's cloud AI, in two ways. Both do the same jobs (the chat, drafting and translating slides, describing images); you choose
-which one SlideMage uses, and can switch at any time.
+Claude in SlideMage, in two ways. You choose which one SlideMage uses, and can switch at any time.
 
-- **Claude Code.** SlideMage opens Claude Code, Anthropic's coding assistant, in a terminal beside the editor and connects it to the open deck.
-  Claude Code reads and edits your slides with SlideMage's own tools, and stays inside what you are looking at: the **Slide / Deck** switch above
-  the terminal says how far a request may reach. Parts of a slide that are protected (SlideMage's protected regions) are refused, whatever
-  Claude Code tries. Tasks that run on their own, such as describing images, use Claude Code too.
+- **Claude Code, in a terminal.** SlideMage opens Claude Code, Anthropic's coding assistant, in a terminal beside the editor and connects it to
+  the open deck. Claude Code reads and edits your slides with SlideMage's own tools, and stays inside what you are looking at: the
+  **Slide / Deck** switch above the terminal says how far a request may reach. Parts of a slide that are protected (SlideMage's protected
+  regions) are refused, whatever Claude Code tries. The terminal is the only thing this way does: SlideMage starts no hidden Claude Code runs
+  of its own. Ask Claude there for what you need, for example "fix the LaTeX errors on this slide"; the task buttons type their prompts there
+  (see below). AI requests of SlideMage's other features need the Anthropic API or a Local model, and say so on this route.
 - **The Anthropic API.** SlideMage talks to Anthropic directly with your API key, with no Claude Code installed. The chat is SlideMage's own, with
-  the same tools; it needs nothing but the Python standard library.
+  the same tools; the task buttons and other features that send a text to a model run on it. It needs nothing but the Python standard library.
+
+**Task buttons on Claude Code.** The task buttons of a slide (translate, update a translation, fix LaTeX, proofread, make concise, better
+title, speaker note, make readable, rewrite and proofread a selection) and of a deck (translate missing slides, update outdated translations, fix
+LaTeX errors, summarise) type a ready prompt into Claude Code's input box. You read it, change it if you like, and send it with Enter yourself:
+SlideMage never sends it, and one click is one prompt. A button for a deck is one prompt for the whole deck, which names the deck and what
+to do, not a list of slides. If Claude Code is busy or its input box holds text, SlideMage says so and types nothing. Describing images and
+translating their descriptions need the Anthropic API or a Local model.
 
 **What leaves your computer.** With either way, the text of the slides you work on, the files and images your requests refer to, and
 what you type go to Anthropic (`api.anthropic.com`). Claude Code makes its own further connections, as Anthropic describes for it; SlideMage does not
-control them. The plugin sends nothing anywhere else. Your API key is kept in the system's keychain or in a file only you can read, never in a deck.
+control them. The plugin sends nothing anywhere else. Your API key is kept in the system's keychain or in a file only you can read, never in a deck. SlideMage starts Claude Code as you
+would yourself: with your environment, so an `ANTHROPIC_API_KEY` or `ANTHROPIC_AUTH_TOKEN` there, or `CLAUDE_CODE_USE_BEDROCK`,
+`CLAUDE_CODE_USE_VERTEX` or `CLAUDE_CODE_USE_FOUNDRY`, reaches Claude Code and decides how it signs in. The key saved in the plugin is not
+given to Claude Code.
 
 **What you need.** Either Claude Code, installed and signed in (Anthropic account with a subscription or API credit), or an Anthropic API key.
 SlideMage 9.1 or later.
@@ -42,6 +53,7 @@ SlideMage 9.1 or later.
 
 | Version | SlideMage | Released | Download |
 |---|---|---|---|
+| 1.6.0 | &gt;=1.0 | 2026-12-03 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.6.0/claude-1.6.0.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-claude/releases/tag/v1.6.0) |
 | 1.2.1 | &gt;=0.13.31 | 2026-11-07 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.2.1/claude-1.2.1.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-claude/releases/tag/v1.2.1) |
 | 1.2.0 | &gt;=0.13.31 | 2026-11-03 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.2.0/claude-1.2.0.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-claude/releases/tag/v1.2.0) |
 | 1.0.3 | &gt;=9.1 | 2026-10-30 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.0.3/claude-1.0.3.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-claude/releases/tag/v1.0.3) |
@@ -50,6 +62,42 @@ SlideMage 9.1 or later.
 | 1.0.0 | &gt;=9.1 | 2026-10-29 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.0.0/claude-1.0.0.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-claude/releases/tag/v1.0.0) |
 
 ## Changelog
+
+### v1.6.0
+
+*2026-11-25 · a changed image marks its slides for review, with the SlideMage release that offers media\_snapshot*
+
+The hook also runs around Claude Code's Bash commands: it keeps the project's image files before a command and, after it, marks for review the live slides that include an image the command added, replaced or removed (HookContext.media_snapshot and mark_media_changes). Before, a slide was marked only when Claude edited its text, so a replaced image file went unnoticed. A SlideMage without those methods behaves as before. A command that fails after changing an image counts too (Claude Code's PostToolUseFailure event is registered for Bash). The hook now runs twice per Bash command, a short directory scan each time.
+
+### v1.5.1
+
+*2026-11-25 · no Claude Code tips in the panel*
+
+Claude Code in the SlideMage panel no longer shows its rotating "Tip:" lines under the spinner, which wrapped over several lines in the narrow panel. The setting applies to the SlideMage session only; Claude Code in other terminals is unchanged.
+
+### v1.5.0
+
+*2026-11-13 · every task button types its prompt for Claude Code, with SlideMage v0.16.36*
+
+On Cloud · Claude Code the task buttons of a slide (translate, update translation, fix LaTeX, proofread, make concise, better title, speaker note, make readable, rewrite and proofread selection) and of a deck (translate missing slides, update outdated translations, fix LaTeX errors, summarise) type a ready prompt into Claude Code's input box, one line that names the slide or the deck and the tools to use; you read it and press Enter, SlideMage never sends it. A deck button is one prompt for the whole deck. Translation prompts say "read_guide translation" (the project's form of address and glossary). The image tasks still need Cloud · Anthropic API or Local. Needs SlideMage v0.16.36.
+
+### v1.4.0
+
+*2026-11-13 · Translate types its prompt for Claude Code, with SlideMage v0.16.34*
+
+On Cloud · Claude Code the Translate button types a ready prompt into Claude Code's input box (the slide as an @path, the language, and how to translate with add_slide and modify_slide); you read it and press Enter, SlideMage never sends it. If Claude Code is busy or its input box holds text, SlideMage says so and types nothing.
+
+### v1.3.0
+
+*2026-11-13 · Claude Code is the terminal only*
+
+SlideMage no longer starts hidden `claude -p` runs: on Cloud · Claude Code the conversation is the terminal, where you ask Claude for fixes, translations and image descriptions, and the task buttons and AI requests say so and need Cloud · Anthropic API or Local. Claude translates slides itself instead of calling translate_slide. Claude Code now gets your environment as you set it, including ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN and the Bedrock, Vertex and Foundry switches (CLAUDE_CODE_USE_*), so it signs in the way you chose; the plugin's own stored API key stays with the Anthropic API route.
+
+### v1.2.2
+
+*2026-11-07 · SlideMage's theme values, with SlideMage v0.14.36*
+
+The Claude Code view reads its link colour from theme().info instead of the deprecated theme_color("info"), and its gaps and the setup card's padding from the theme's spacing steps (the card's padding is 12 px like SlideMage's cards, was 14). Requires SlideMage v0.14.36.
 
 ### v1.2.1
 
