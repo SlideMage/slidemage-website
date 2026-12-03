@@ -36,7 +36,7 @@ For macOS, or to set things up yourself: unzip the download and start `SlideMage
 | | Windows | Linux |
 |---|---|---|
 | **Folder build** (starts faster) | [Download](https://github.com/SlideMage/SlideMage/releases/latest/download/SlideMage-windows-folder.zip) | [Download](https://github.com/SlideMage/SlideMage/releases/latest/download/SlideMage-linux-folder.zip) |
-| **Single file** | [Download](https://github.com/SlideMage/SlideMage/releases/latest/download/SlideMage-windows.zip) | [Download](https://github.com/SlideMage/SlideMage/releases/latest/download/SlideMage-linux.zip) |
+| **Single file** | (not built for Windows) | [Download](https://github.com/SlideMage/SlideMage/releases/latest/download/SlideMage-linux.zip) |
 
 You'll need:
 
