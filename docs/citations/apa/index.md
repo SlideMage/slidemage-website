@@ -81,7 +81,7 @@ A list on a slide is set in the theme's bibliography fonts, which are body size;
 - biblatex-apa expects `@online` for web pages and `@report` for reports and working papers.
 - A project's own copy of `SlideMage_citation_apa.tex` wins over the installed one, which freezes a version.
 
-## Licence
+## License
 
 The TeX file is LPPL-1.3c-or-later; see `LICENSE`.
 

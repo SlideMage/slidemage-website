@@ -1,4 +1,4 @@
-"""The catalogue builder against a fake GitHub: conventions, pinning, hidden plugins, quiet runs."""
+"""The catalog builder against a fake GitHub: conventions, pinning, hidden plugins, quiet runs."""
 import hashlib
 import io
 import json
@@ -11,7 +11,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-import build_catalogue as bc  # noqa: E402
+import build_catalog as bc  # noqa: E402
 
 SITE = "https://example.org/site/"
 ICON = b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"/>'
@@ -90,7 +90,7 @@ def registry(site, text):
 HELLO = '[[plugin]]\nid = "hello"\nrepository = "o/hello"\nmaintainer = "M"\nreleases = "all"\nyanked = []\n'
 
 
-def catalogue(site, name="index-test.json"):
+def catalog(site, name="index-test.json"):
     return json.loads((site / "docs" / "plugins" / name).read_text())
 
 
@@ -103,7 +103,7 @@ def test_a_release_that_follows_the_conventions_is_listed_and_pinned(site):
     gh.files[("o/hello", "v0.1.0", "website/icon.svg")] = ICON
     registry(site, HELLO)
     assert bc.main([], gh) == 0
-    plugin = catalogue(site, "index.json")["plugins"][0]
+    plugin = catalog(site, "index.json")["plugins"][0]
     assert plugin["homepage"] == SITE + "plugins/hello/"
     assert plugin["icon"] == SITE + "plugins/hello/icon.svg"
     assert plugin["releases"][0]["sha256"] == digest
@@ -111,13 +111,13 @@ def test_a_release_that_follows_the_conventions_is_listed_and_pinned(site):
     assert json.loads((site / "catalogue" / "pins.json").read_text())["hello"]["0.1.0"]["sha256"] == digest
 
 
-def test_hidden_plugins_are_only_in_the_test_catalogue(site):
+def test_hidden_plugins_are_only_in_the_test_catalog(site):
     gh = FakeGitHub()
     gh.release("o/hello", "v0.1.0", {"hello-0.1.0.smplugin": smplugin()})
     registry(site, HELLO + "hidden = true\n")
     assert bc.main([], gh) == 0
-    assert catalogue(site, "index.json")["plugins"] == []
-    assert [p["id"] for p in catalogue(site)["plugins"]] == ["hello"]
+    assert catalog(site, "index.json")["plugins"] == []
+    assert [p["id"] for p in catalog(site)["plugins"]] == ["hello"]
 
 
 @pytest.mark.parametrize("assets, prerelease", [
@@ -134,7 +134,7 @@ def test_releases_that_break_a_convention_are_left_out(site, assets, prerelease)
     gh.release("o/hello", "v0.2.0", assets, prerelease=prerelease)
     registry(site, HELLO)
     assert bc.main([], gh) == 0
-    assert [r["version"] for r in catalogue(site)["plugins"][0]["releases"]] == ["0.1.0"]
+    assert [r["version"] for r in catalog(site)["plugins"][0]["releases"]] == ["0.1.0"]
 
 
 def test_compiled_files_are_refused(site):
@@ -145,7 +145,7 @@ def test_compiled_files_are_refused(site):
     gh.release("o/hello", "v0.1.0", {"hello-0.1.0.smplugin": buffer.getvalue()})
     registry(site, HELLO)
     assert bc.main([], gh) == 0
-    assert catalogue(site)["plugins"] == []
+    assert catalog(site)["plugins"] == []
 
 
 def test_yanked_and_unapproved_versions_are_left_out_newest_first(site):
@@ -155,7 +155,7 @@ def test_yanked_and_unapproved_versions_are_left_out_newest_first(site):
     registry(site, HELLO.replace('releases = "all"', 'releases = ["1.0.0", "1.1.0", "1.10.0"]')
              .replace("yanked = []", 'yanked = ["1.1.0"]'))
     assert bc.main([], gh) == 0
-    assert [r["version"] for r in catalogue(site)["plugins"][0]["releases"]] == ["1.10.0", "1.0.0"]
+    assert [r["version"] for r in catalog(site)["plugins"][0]["releases"]] == ["1.10.0", "1.0.0"]
 
 
 def test_a_replaced_asset_is_dropped_and_reported(site, tmp_path):
@@ -167,9 +167,9 @@ def test_a_replaced_asset_is_dropped_and_reported(site, tmp_path):
     gh.urls[url] = smplugin(summary="Same size, other bytes.")[:len(gh.urls[url])].ljust(len(gh.urls[url]), b"x")
     report = tmp_path / "report.json"
     assert bc.main(["--report", str(report)], gh) == 0                  # hourly run: size unchanged, still listed
-    assert catalogue(site)["plugins"]
+    assert catalog(site)["plugins"]
     assert bc.main(["--full-check", "--report", str(report)], gh) == 0  # daily run: hash differs, dropped
-    assert catalogue(site)["plugins"] == []
+    assert catalog(site)["plugins"] == []
     assert [p["kind"] for p in json.loads(report.read_text())["problems"]] == ["changed", "error"]
 
 
@@ -189,7 +189,7 @@ def test_when_github_cannot_be_read_the_previous_entry_is_kept(site):
     registry(site, HELLO)
     assert bc.main([], gh) == 0
     assert bc.main([], FakeGitHub()) == 0
-    assert [p["id"] for p in catalogue(site)["plugins"]] == ["hello"]
+    assert [p["id"] for p in catalog(site)["plugins"]] == ["hello"]
 
 
 def test_check_mode_writes_nothing_and_fails_for_a_broken_new_entry(site):
@@ -207,7 +207,7 @@ def test_check_mode_writes_nothing_and_fails_for_a_broken_new_entry(site):
     HELLO.replace('id = "hello"', 'id = "submit"'),             # reserved for /plugins/submit/
     HELLO.replace('id = "hello"', 'id = "settings"'),           # reserved for SlideMage's storage
     HELLO.replace('releases = "all"', 'releases = "some"'),
-    HELLO + "colour = 1\n",                                     # unknown key
+    HELLO + "color = 1\n",                                     # unknown key
 ])
 def test_an_invalid_registry_fails_the_whole_run(site, text):
     registry(site, text)
@@ -257,7 +257,7 @@ def test_a_release_without_readme_or_changelog_is_refused(site):
     gh.files[("o/hello", "v0.1.0", "README.md")] = README.encode()
     registry(site, HELLO)
     assert bc.main([], gh) == 0
-    assert catalogue(site)["plugins"] == []
+    assert catalog(site)["plugins"] == []
 
 
 def test_screenshots_are_copied_in_name_order_at_most_six_and_small(site):
@@ -331,7 +331,7 @@ def test_releases_from_slidemage_1_0_on_must_use_the_current_numbering(site, req
                published=published)
     registry(site, HELLO)
     bc.main([], gh)
-    assert bool(catalogue(site)["plugins"]) is listed
+    assert bool(catalog(site)["plugins"]) is listed
 
 
 def test_old_scheme_reads_the_first_part_of_every_bound():

@@ -1,4 +1,4 @@
-"""Citation format pages (/citations/<id>/) and the cards on /citations/, from the catalogue and each format's
+"""Citation format pages (/citations/<id>/) and the cards on /citations/, from the catalog and each format's
 README.md and CHANGELOG.md at the newest listed release. The text is third-party content, defused exactly as
 plugin pages are (plugin_pages.defuse).
 """
@@ -7,7 +7,7 @@ from __future__ import annotations
 import plugin_pages as pages
 from plugin_pages import _range, changelog, defuse, inline, readme_body, tex_needs
 
-# The house format is built in, not a package: it is not in the catalogue (its id is reserved), and its page,
+# The house format is built in, not a package: it is not in the catalog (its id is reserved), and its page,
 # docs/citations/default/, is hand-written. Only its card is generated here, first on the page.
 BUILTIN_CARD = """-   **[SlideMage house format](default/index.md)** · *Built in*
 
@@ -62,7 +62,7 @@ def page(citation: dict, material: dict, repo: str) -> str:
 
 def cards(citations: list[dict]) -> str:
     """The cards on /citations/: the built-in house format first, then the listed formats, recommended first as the
-    catalogue orders them."""
+    catalog orders them."""
     out = ['<div class="grid cards" markdown>', "", BUILTIN_CARD]
     for citation in citations:
         newest = citation["releases"][0]

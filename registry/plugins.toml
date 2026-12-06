@@ -6,7 +6,7 @@
 #   recommended  listed first in SlideMage and on the website (the registry's decision, not the plugin's)
 #   releases     "all": every release that follows the conventions is listed as it appears;
 #                or a list of approved versions, e.g. ["1.0.0", "1.1.0"]
-#   yanked       versions taken out of the catalogue (a serious bug, a security problem)
+#   yanked       versions taken out of the catalog (a serious bug, a security problem)
 #   hidden       optional; true: only in plugins/index-test.json, never in the real list or on the pages
 
 # Themes (slide templates, packed as .smtheme) are approved the same way, with [[theme]] entries that take the

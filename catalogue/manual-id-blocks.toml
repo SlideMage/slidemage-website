@@ -5,8 +5,8 @@
 # manual_block in plugin.toml, theme.toml or citation.toml.
 #
 # Reserve a block here before the extension's first release with manual slides, also for a private extension that
-# is not in the catalogue: "<block>" = "<kind>:<id>", kind plugin, theme or citation. One block per extension; a
-# block, once given, is never given to another extension. The catalogue refuses a release whose manual_block is
+# is not in the catalog: "<block>" = "<kind>:<id>", kind plugin, theme or citation. One block per extension; a
+# block, once given, is never given to another extension. The catalog refuses a release whose manual_block is
 # not reserved here for it.
 
 "3b" = "plugin:ollama"

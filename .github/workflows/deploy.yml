@@ -6,7 +6,7 @@ on:
   repository_dispatch:
     types: [slidemage-release]   # SlideMage's release workflow, after a release is complete (not betas)
   workflow_dispatch:
-  workflow_call:   # by build-catalogue.yml after it commits; its pushes don't trigger this workflow
+  workflow_call:   # by build-catalog.yml after it commits; its pushes don't trigger this workflow
 
 permissions:
   contents: read
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: main   # when called after a catalogue commit, the commit that triggered the caller is older
+          ref: main   # when called after a catalog commit, the commit that triggered the caller is older
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -31,7 +31,7 @@ jobs:
       - run: mkdocs build --strict
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # the download page reads the newest SlideMage release
-      - name: Publish the catalogue schema at its $id
+      - name: Publish the catalog schema at its $id
         run: |
           path=$(jq -r '."$id"' schema/plugins-index.schema.json | sed -E 's#^https://[^/]+/##')
           mkdir -p "site/$(dirname "$path")"

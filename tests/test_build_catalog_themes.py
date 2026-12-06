@@ -1,4 +1,4 @@
-"""Themes in the catalogue builder: listing, pinning, the checks on a .smtheme, previews, and no trace without one."""
+"""Themes in the catalog builder: listing, pinning, the checks on a .smtheme, previews, and no trace without one."""
 import hashlib
 import io
 import json
@@ -11,8 +11,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-import build_catalogue as bc  # noqa: E402
-from test_build_catalogue import HELLO, SITE, FakeGitHub, catalogue, registry, smplugin  # noqa: E402
+import build_catalog as bc  # noqa: E402
+from test_build_catalog import HELLO, SITE, FakeGitHub, catalog, registry, smplugin  # noqa: E402
 
 PNG = b"\x89PNG\r\n\x1a\n" + b"\0" * 100
 THEME = '[[theme]]\nid = "uni-graz"\nrepository = "o/uni-graz"\nmaintainer = "M"\nreleases = "all"\nyanked = []\n'
@@ -60,7 +60,7 @@ def release(gh, data, version="1.0.0", tag=None, name=None, **kwargs):
 
 
 def themes(site, name="index-test.json"):
-    return catalogue(site, name).get("themes", [])
+    return catalog(site, name).get("themes", [])
 
 
 def test_a_valid_theme_is_listed_and_pinned_apart_from_plugins(site):
@@ -82,7 +82,7 @@ def test_a_valid_theme_is_listed_and_pinned_apart_from_plugins(site):
     assert "uni-graz" not in json.loads((site / "catalogue" / "pins.json").read_text())
     assert (site / "docs" / "themes" / "uni-graz" / "preview.png").read_bytes() == PNG
     assert not (site / "docs" / "themes" / "uni-graz" / "index.md").exists()
-    assert bc.validate(catalogue(site)) == []
+    assert bc.validate(catalog(site)) == []
 
 
 def test_without_a_theme_nothing_about_themes_appears(site):
@@ -90,19 +90,19 @@ def test_without_a_theme_nothing_about_themes_appears(site):
     gh.release("o/hello", "v0.1.0", {"hello-0.1.0.smplugin": smplugin()})
     registry(site, HELLO)
     assert bc.main([], gh) == 0
-    assert "themes" not in catalogue(site) and "themes" not in catalogue(site, "index.json")
+    assert "themes" not in catalog(site) and "themes" not in catalog(site, "index.json")
     assert not (site / "catalogue" / "theme-pins.json").exists()
     assert not (site / "docs" / "themes").exists()
 
 
-def test_a_hidden_theme_is_only_in_the_test_catalogue(site):
+def test_a_hidden_theme_is_only_in_the_test_catalog(site):
     gh = FakeGitHub()
     release(gh, smtheme())
     registry(site, THEME + "hidden = true\n")
     assert bc.main([], gh) == 0
-    assert "themes" not in catalogue(site, "index.json")
+    assert "themes" not in catalog(site, "index.json")
     assert [t["id"] for t in themes(site)] == ["uni-graz"]
-    assert bc.validate(catalogue(site)) == []
+    assert bc.validate(catalog(site)) == []
 
 
 def test_a_previous_entry_is_kept_when_github_cannot_be_read(site):
@@ -174,7 +174,7 @@ def test_a_wrong_asset_name_or_a_reserved_id_is_refused(site):
     release(gh, smtheme(), name="uni-graz-1.0.0.smplugin")
     registry(site, THEME)
     assert bc.main(["--check"], gh) == 1
-    for reserved in ("slidemage", "greyscale", "submit"):
+    for reserved in ("slidemage", "grayscale", "submit"):
         registry(site, THEME.replace("uni-graz", reserved))
         assert bc.main([], gh) == 1
 
@@ -189,7 +189,7 @@ def test_an_unusable_preview_leaves_the_theme_listed_without_it(site, picture):
     assert not (site / "docs" / "themes" / "uni-graz" / "preview.png").exists()
 
 
-def test_a_theme_leaving_the_catalogue_loses_its_preview(site):
+def test_a_theme_leaving_the_catalog_loses_its_preview(site):
     gh = FakeGitHub()
     release(gh, smtheme(files={"preview.png": PNG}))
     registry(site, THEME)
@@ -197,7 +197,7 @@ def test_a_theme_leaving_the_catalogue_loses_its_preview(site):
     registry(site, THEME.replace("yanked = []", 'yanked = ["1.0.0"]'))
     assert bc.main([], gh) == 0
     assert not (site / "docs" / "themes" / "uni-graz" / "preview.png").exists()
-    assert "themes" not in catalogue(site)
+    assert "themes" not in catalog(site)
 
 
 def test_a_run_without_news_changes_no_file(site):
@@ -227,7 +227,7 @@ def test_a_replaced_theme_asset_is_dropped_and_reported(site, tmp_path):
 @pytest.mark.parametrize("text", [
     THEME + THEME,                                              # listed twice
     THEME.replace('"uni-graz"', '"Uni"'),                       # invalid id
-    THEME + "colour = 1\n",                                     # unknown key
+    THEME + "color = 1\n",                                     # unknown key
     THEME.replace('releases = "all"', 'releases = "some"'),
 ])
 def test_an_invalid_theme_registry_fails_the_whole_run(site, text):

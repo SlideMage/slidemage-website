@@ -12,7 +12,7 @@ Any other change: delete everything below and say what the change does and why.
 
 ## Review
 
-Ticked by the reviewer; merging is the approval. CI builds the catalogue against this registry, so a
+Ticked by the reviewer; merging is the approval. CI builds the catalog against this registry, so a
 repository that breaks a convention fails here before it is listed.
 
 **Repository and release**

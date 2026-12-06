@@ -44,7 +44,7 @@ slidemage-plugin-<id>/
 accurate and short (at most 120 characters per line).
 
 A few ids are taken: `submit` by this page, and `settings`, `secrets`, `pending`, `staging`, `old`, `state`,
-`catalogue`, `last-update-check`, `offer-seen` and `migrations-seen` by SlideMage itself.
+`catalog`, `last-update-check`, `offer-seen` and `migrations-seen` by SlideMage itself.
 
 ### Logging
 
@@ -61,11 +61,11 @@ the user has it off. Both need `requires_slidemage = ">=0.13.5"`.
   (`<hash>  <file name>`); if it is there, it is checked. No other assets.
 - **Pure Python.** Compiled files (`.pyc`, `.so`, `.pyd`, `.dll`, …) in the asset refuse the release.
 - **Drafts and pre-releases** are never listed.
-- **A published version never changes.** Never replace an asset; a fix is a new version. The catalogue
+- **A published version never changes.** Never replace an asset; a fix is a new version. The catalog
   records the SHA-256 of every asset it lists; an asset that changes afterwards is taken out of the
-  catalogue.
+  catalog.
 
-A release that breaks one of these rules is left out of the catalogue; the plugin's other versions stay
+A release that breaks one of these rules is left out of the catalog; the plugin's other versions stay
 listed.
 
 ## What the website shows
@@ -101,7 +101,7 @@ Either way, the review happens in a pull request to the
 [website repository](https://github.com/SlideMage/slidemage-website); merging it is the approval.
 
 - **A pull request:** add an entry to `registry/plugins.toml` and fill in the checklist the pull request
-  shows. Its checks build the catalogue with your entry, so a problem shows up before the review.
+  shows. Its checks build the catalog with your entry, so a problem shows up before the review.
 
     ```toml
     [[plugin]]
@@ -120,6 +120,6 @@ A plugin starts with a list of approved versions. Each new version is a one-line
 to `releases`, approved after a look at what changed. A maintainer with a record of careful releases can
 later have every new release listed automatically.
 
-Once approved, a version appears in the catalogue within the hour. If a listed version turns out to have a
-serious bug or a security problem, it is taken out of the catalogue ("yanked"); report such problems as an
+Once approved, a version appears in the catalog within the hour. If a listed version turns out to have a
+serious bug or a security problem, it is taken out of the catalog ("yanked"); report such problems as an
 [issue](https://github.com/SlideMage/slidemage-website/issues).
