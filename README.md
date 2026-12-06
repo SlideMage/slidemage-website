@@ -22,6 +22,9 @@ SlideMage reads `/plugins/index.json`; `/plugins/index-test.json` adds the hidde
   asset's SHA-256 in `catalogue/pins.json` and copies the icons. Validated against
   `schema/plugins-index.schema.json`, which the deploy publishes at its `$id`
   (`https://slidemage.org/schema/plugins-index-1.json`).
+- `catalogue/manual-id-blocks.toml`: the id block each extension's manual slides use (`"3b" = "plugin:ollama"`),
+  reserved before its first release with manual slides, also for private extensions. The builder refuses a
+  plugin, theme or citation release whose `manual_block` is not reserved for it.
 - `tools/plugin_pages.py`: the listed plugins' pages (`docs/plugins/<id>/index.md`) and the cards between the
   markers on `docs/plugins/index.md`, from each plugin's README, CHANGELOG and `website/screenshots/` at its
   newest release. Plugin texts are defused first: raw HTML and attribute lists are escaped, unsafe links
