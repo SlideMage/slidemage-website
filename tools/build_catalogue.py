@@ -89,6 +89,11 @@ REPO_RE = re.compile(r"^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$")
 # catalogue/manual-id-blocks.toml as "<block>" = "<kind>:<id>".
 MANUAL_BLOCK_RE = re.compile(r"^[3-9][a-df-z]$")
 MANUAL_OWNER_RE = re.compile(r"^(plugin|theme|citation):[a-z][a-z0-9-]{1,31}$")
+# The files of an extension's manual slides in its package (manual/): slides and code panels, pictures and their
+# descriptions. SlideMage copies them into a project, not onto TeX's search path, so their TeX code is no risk to
+# other decks; its installer checks the rest (that every slide is listed, the ids are in the block).
+MANUAL_MEMBER_RE = re.compile(r"^manual/(slides/[0-9a-z]{3}-[A-Za-z0-9-]+-current\.tex|snippets/[0-9a-z]{3}-[0-9]+\.tex"
+                              r"|media/[^/].*\.(?i:pdf|png|jpe?g|svg)|media/alt-text\.json)$")
 # SlideMage numbered its versions 2.x to 10.x before v0.11.0 and reads such a first part as 0.x (">=9.0" is 0.9).
 # From SlideMage v1.0.0 on (2026-11-28) a release must use the current numbering, or a range like ">=2.0" would
 # be read as 0.2 once a real SlideMage 2 exists; releases published before keep their old ranges.
@@ -440,6 +445,9 @@ def check_theme_members(archive: zipfile.ZipFile, tid: str, layout: str | None) 
             continue
         elif name in FRAMEWORK_FILES:
             framework.append(name)
+        elif name.startswith("manual/"):
+            if not MANUAL_MEMBER_RE.match(name):
+                strays.append(name)
         elif name.lower().endswith(COMPILED):
             compiled.append(name)
         elif name.lower().endswith(TEX_CODE) and name not in (template, own_layout):
@@ -536,6 +544,9 @@ def check_citation_members(archive: zipfile.ZipFile, cid: str) -> list[str]:
             continue
         elif name in FRAMEWORK_FILES:
             framework.append(name)
+        elif name.startswith("manual/"):
+            if not MANUAL_MEMBER_RE.match(name):
+                strays.append(name)
         elif name.lower().endswith(COMPILED):
             compiled.append(name)
         elif name == format_file or name.lower().endswith(CITATION_EXTRA_SUFFIXES):

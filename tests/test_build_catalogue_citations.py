@@ -305,3 +305,14 @@ def test_the_built_in_house_format_has_a_card_and_keeps_its_hand_written_page(si
     assert bc.main([], gh) == 0
     assert (folder / "default" / "index.md").exists() and "(default/index.md)" in (folder / "index.md").read_text()
     assert "(ieee/index.md)" not in (folder / "index.md").read_text()
+
+
+def test_manual_slides_and_their_pictures_may_come_along():
+    manifest, problems = bc.inspect_citation(smcite(files={"manual/slides/5aa-EN-Citation-Format-X-current.tex": "x",
+                    "manual/snippets/5aa-1.tex": "x", "manual/media/sample.png": b"x",
+                    "manual/media/sub/two.JPG": b"x", "manual/media/alt-text.json": "{}"}), "ieee", "1.0.0")
+    assert problems == [] and manifest is not None
+    for stray in ("manual/notes.txt", "manual/slides/5aa-EN-X-v1-0-0.tex", "manual/media/run.sty", "manual/slides/sub/a.tex",
+                "manual/media/tool.exe"):
+        _, problems = bc.inspect_citation(smcite(files={stray: "x"}), "ieee", "1.0.0")
+        assert len(problems) == 1 and "does not have" in problems[0] and stray in problems[0], stray

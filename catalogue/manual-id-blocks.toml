@@ -10,3 +10,15 @@
 # not reserved here for it.
 
 "3b" = "plugin:ollama"
+"3c" = "plugin:claude"
+"3d" = "plugin:openai-compatible"
+"3f" = "plugin:campusonline"
+"3g" = "plugin:exam-forge"
+"3h" = "plugin:tikz-draw"
+"4a" = "theme:uni-graz"
+"4b" = "theme:mci"
+"4c" = "theme:stefanpalan-research"
+"4d" = "theme:uni-ibk"
+"5a" = "citation:apa"
+"5b" = "citation:chicago"
+"5c" = "citation:harvard"

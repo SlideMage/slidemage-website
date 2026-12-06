@@ -24,7 +24,8 @@ SlideMage reads `/plugins/index.json`; `/plugins/index-test.json` adds the hidde
   (`https://slidemage.org/schema/plugins-index-1.json`).
 - `catalogue/manual-id-blocks.toml`: the id block each extension's manual slides use (`"3b" = "plugin:ollama"`),
   reserved before its first release with manual slides, also for private extensions. The builder refuses a
-  plugin, theme or citation release whose `manual_block` is not reserved for it.
+  plugin, theme or citation release whose `manual_block` is not reserved for it. Theme and citation packages may carry
+  their manual slides (`manual/slides/`, `manual/snippets/`, pictures and `alt-text.json` in `manual/media/`).
 - `tools/plugin_pages.py`: the listed plugins' pages (`docs/plugins/<id>/index.md`) and the cards between the
   markers on `docs/plugins/index.md`, from each plugin's README, CHANGELOG and `website/screenshots/` at its
   newest release. Plugin texts are defused first: raw HTML and attribute lists are escaped, unsafe links
