@@ -11,6 +11,18 @@
       "published": "2026-11-06",
       "sha256": "d8a571246111142db681f45d7161460aa9d50a3f654bc9c2cd75799fede03c07",
       "size": 70195
+    },
+    "1.0.1": {
+      "first_seen": "2026-12-06",
+      "manifest": {
+        "license": "LPPL-1.3c-or-later",
+        "name": "APA 7",
+        "requires_slidemage": ">=1.3",
+        "summary": "Author-year citations and a reference list after APA 7 (7th edition), through biblatex-apa."
+      },
+      "published": "2026-12-06",
+      "sha256": "cb21583c248f01433ea47605f322b9238107b1411c3660fc346dde872f447b18",
+      "size": 70723
     }
   },
   "chicago": {
@@ -45,6 +57,26 @@
       "published": "2026-12-03",
       "sha256": "be0fb1836228ef9d10c1f64ed99a5ab16d36820e751294cbe81fee6448a5b0b6",
       "size": 73531
+    },
+    "1.0.2": {
+      "first_seen": "2026-12-06",
+      "manifest": {
+        "license": "LPPL-1.3c-or-later",
+        "name": "Chicago author-date",
+        "needs_tex": [
+          {
+            "debian": "texlive-bibtex-extra",
+            "fedora": "texlive-biblatex-chicago",
+            "file": "biblatex-chicago.sty",
+            "package": "biblatex-chicago"
+          }
+        ],
+        "requires_slidemage": ">=1.3",
+        "summary": "Author-date citations and a reference list after the Chicago Manual of Style, 17th ed., through biblatex-chicago."
+      },
+      "published": "2026-12-06",
+      "sha256": "3bd1fd9c9809650d07618d5042a1eae99f02b132e4d9702616f31f4dada2b5dc",
+      "size": 74006
     }
   },
   "harvard": {
@@ -59,6 +91,18 @@
       "published": "2026-11-06",
       "sha256": "edaef8e88bf3101ae4485e24e966844f96553081f61fcca911b7017b88258d37",
       "size": 69323
+    },
+    "1.0.1": {
+      "first_seen": "2026-12-06",
+      "manifest": {
+        "license": "LPPL-1.3c-or-later",
+        "name": "Harvard",
+        "requires_slidemage": ">=1.3",
+        "summary": "Harvard author-date citations and reference list in the form of Cite Them Right, on biblatex's authoryear style."
+      },
+      "published": "2026-12-06",
+      "sha256": "ce0606ab3d554f3e8b7c907146a3caa5e356d8137ad80ae06af31f7200e05aed",
+      "size": 70104
     }
   }
 }

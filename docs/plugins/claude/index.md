@@ -17,7 +17,7 @@ Works with SlideMage &gt;=1.0.
 
 In SlideMage: **Settings → Plugins** or **Help → Plugins…**.
 
-By hand: download [Claude 1.6.0](https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.6.0/claude-1.6.0.smplugin) (55 kB), then choose **Settings → Plugins → Install from file…**.
+By hand: download [Claude 1.6.2](https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.6.2/claude-1.6.2.smplugin) (58 kB), then choose **Settings → Plugins → Install from file…**.
 
 ## About this plugin
 
@@ -53,6 +53,8 @@ SlideMage 9.1 or later.
 
 | Version | SlideMage | Released | Download |
 |---|---|---|---|
+| 1.6.2 | &gt;=1.0 | 2026-12-06 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.6.2/claude-1.6.2.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-claude/releases/tag/v1.6.2) |
+| 1.6.1 | &gt;=1.0 | 2026-12-06 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.6.1/claude-1.6.1.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-claude/releases/tag/v1.6.1) |
 | 1.6.0 | &gt;=1.0 | 2026-12-03 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.6.0/claude-1.6.0.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-claude/releases/tag/v1.6.0) |
 | 1.2.1 | &gt;=0.13.31 | 2026-11-07 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.2.1/claude-1.2.1.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-claude/releases/tag/v1.2.1) |
 | 1.2.0 | &gt;=0.13.31 | 2026-11-03 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.2.0/claude-1.2.0.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-claude/releases/tag/v1.2.0) |
@@ -62,6 +64,18 @@ SlideMage 9.1 or later.
 | 1.0.0 | &gt;=9.1 | 2026-10-29 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.0.0/claude-1.0.0.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-claude/releases/tag/v1.0.0) |
 
 ## Changelog
+
+### v1.6.2
+
+*2026-12-06 · manual slides*
+
+The plugin brings three slides for the SlideMage manual: the two ways to use Claude (Claude Code in a terminal, or the Anthropic API) and what leaves your computer, how to set them up, and how to work with Claude Code in the assistant panel. SlideMage 1.3 and later adds them to the manual while the plugin is installed and removes them when it is uninstalled; older SlideMage installs the plugin without them.
+
+### v1.6.1
+
+*2026-12-06 · the manual is read-only*
+
+Claude Code in the SlideMage panel may no longer change the slides or the deck of the SlideMage manual, which SlideMage keeps up to date: the hook refuses such an edit with the reason SlideMage gives, as SlideMage's own editors do. This needs SlideMage 1.3; with an older SlideMage nothing changes.
 
 ### v1.6.0
 

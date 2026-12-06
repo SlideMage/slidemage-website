@@ -75,6 +75,25 @@
       "published": "2026-11-28",
       "sha256": "dbf5fb3f99f694752a28df917db9d15f888d08cf05fcd51db2cf74766556bbb8",
       "size": 32890
+    },
+    "1.0.4": {
+      "first_seen": "2026-12-06",
+      "manifest": {
+        "api_version": 1,
+        "license": "GPL-3.0-or-later",
+        "name": "CampusOnline",
+        "needs": [
+          "A CAMPUSonline course page"
+        ],
+        "network": [
+          "The CAMPUSonline server of the linked course"
+        ],
+        "requires_slidemage": ">=1.0",
+        "summary": "Course links, admin slides and session-aware rendering for CAMPUSonline courses."
+      },
+      "published": "2026-12-06",
+      "sha256": "b4a62a8ff757aa350846dbe74463389c4d1f29851afca3a19401aa0eeaeb2d0e",
+      "size": 34876
     }
   },
   "claude": {
@@ -210,6 +229,44 @@
       "published": "2026-12-03",
       "sha256": "962ba3e8212c18dcc7c7d577e2c82d4a8bc6caea00005cb17f57d383162914a1",
       "size": 56098
+    },
+    "1.6.1": {
+      "first_seen": "2026-12-06",
+      "manifest": {
+        "api_version": 1,
+        "license": "GPL-3.0-or-later",
+        "name": "Claude",
+        "needs": [
+          "Claude Code installed and signed in, or an Anthropic API key"
+        ],
+        "network": [
+          "Anthropic: api.anthropic.com and Claude Code's own connections"
+        ],
+        "requires_slidemage": ">=1.0",
+        "summary": "Claude Code as the terminal beside the editor, and the Anthropic API for SlideMage's own AI features."
+      },
+      "published": "2026-12-06",
+      "sha256": "53fd8a805c8d9551c3e99749eb063090c34fd0d902a7e6a26d2e37ccd31236a5",
+      "size": 56246
+    },
+    "1.6.2": {
+      "first_seen": "2026-12-06",
+      "manifest": {
+        "api_version": 1,
+        "license": "GPL-3.0-or-later",
+        "name": "Claude",
+        "needs": [
+          "Claude Code installed and signed in, or an Anthropic API key"
+        ],
+        "network": [
+          "Anthropic: api.anthropic.com and Claude Code's own connections"
+        ],
+        "requires_slidemage": ">=1.0",
+        "summary": "Claude Code as the terminal beside the editor, and the Anthropic API for SlideMage's own AI features."
+      },
+      "published": "2026-12-06",
+      "sha256": "6b1ccf5b9315534a09520c585ee0004f9aa7fd855489b10cb1bca143cf336edf",
+      "size": 59237
     }
   },
   "exam-forge": {
@@ -227,6 +284,36 @@
       "published": "2026-11-03",
       "sha256": "763e96695421417f90090688c6d18963c2216b626547ae925d4e11ecb907ef97",
       "size": 110348
+    },
+    "0.14.0": {
+      "first_seen": "2026-12-06",
+      "manifest": {
+        "api_version": 1,
+        "license": "GPL-3.0-or-later",
+        "name": "Exam Forge",
+        "needs": [],
+        "network": [],
+        "requires_slidemage": ">=1.0",
+        "summary": "Exam questions linked to the material you taught, with clearly documented AI use. Review, export, assemble exams."
+      },
+      "published": "2026-12-06",
+      "sha256": "24699aa6edcf7bbb59d8e2a09f51b0e9d7a9a4c0f913caab17665ff71a5b5852",
+      "size": 108132
+    },
+    "0.14.1": {
+      "first_seen": "2026-12-06",
+      "manifest": {
+        "api_version": 1,
+        "license": "GPL-3.0-or-later",
+        "name": "Exam Forge",
+        "needs": [],
+        "network": [],
+        "requires_slidemage": ">=1.0",
+        "summary": "Exam questions linked to the material you taught, with clearly documented AI use. Review, export, assemble exams."
+      },
+      "published": "2026-12-06",
+      "sha256": "920aabf642be02037b4406d5c3ffef9a126c5900602e45d916f07f080770c439",
+      "size": 110956
     }
   },
   "hello": {
@@ -337,6 +424,25 @@
       "published": "2026-11-28",
       "sha256": "0ed342d743a1379a5567c0c3ace3b22187631b823f4b4a7b1281f3a9ba753854",
       "size": 32275
+    },
+    "1.0.4": {
+      "first_seen": "2026-12-06",
+      "manifest": {
+        "api_version": 1,
+        "license": "GPL-3.0-or-later",
+        "name": "Ollama",
+        "needs": [
+          "Ollama installed"
+        ],
+        "network": [
+          "The Ollama server you set (by default on this computer)"
+        ],
+        "requires_slidemage": ">=1.3",
+        "summary": "Local AI models through Ollama: nothing leaves your computer."
+      },
+      "published": "2026-12-06",
+      "sha256": "495e85e119a547855e6bf7c2dde0831cfd4ba733bcca4c0d36e508fe8e826d88",
+      "size": 35370
     }
   },
   "openai-compatible": {
@@ -358,6 +464,25 @@
       "published": "2026-11-12",
       "sha256": "ec111ad0b870d49d702542ff062339913b7301f03b0e20f746bcd6c42f74bd54",
       "size": 25515
+    },
+    "0.9.1": {
+      "first_seen": "2026-12-06",
+      "manifest": {
+        "api_version": 1,
+        "license": "GPL-3.0-or-later",
+        "name": "OpenAI-compatible",
+        "needs": [
+          "An API key for your chosen server, unless it runs locally without one"
+        ],
+        "network": [
+          "The OpenAI-compatible server you choose"
+        ],
+        "requires_slidemage": ">=1.0",
+        "summary": "OpenAI, Mistral, OpenRouter, LM Studio or any other OpenAI-compatible server: your key, your model."
+      },
+      "published": "2026-12-06",
+      "sha256": "21c06727b2a4e300ebdc2c96495ceb8c63481e1d8e7ab86adb5dbe1283ce207d",
+      "size": 27917
     }
   }
 }

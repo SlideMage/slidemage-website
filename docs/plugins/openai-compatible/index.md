@@ -11,13 +11,13 @@
 
 - An API key for your chosen server, unless it runs locally without one
 
-Works with SlideMage &gt;=9.1.
+Works with SlideMage &gt;=1.0.
 
 ## Installing
 
 In SlideMage: **Settings → Plugins** or **Help → Plugins…**.
 
-By hand: download [OpenAI-compatible 0.9.0](https://github.com/SlideMage/slidemage-plugin-openai-compatible/releases/download/v0.9.0/openai-compatible-0.9.0.smplugin) (25 kB), then choose **Settings → Plugins → Install from file…**.
+By hand: download [OpenAI-compatible 0.9.1](https://github.com/SlideMage/slidemage-plugin-openai-compatible/releases/download/v0.9.1/openai-compatible-0.9.1.smplugin) (27 kB), then choose **Settings → Plugins → Install from file…**.
 
 ## About this plugin
 
@@ -45,9 +45,22 @@ Your slides and prompts go to the server you choose, and to any model provider i
 
 | Version | SlideMage | Released | Download |
 |---|---|---|---|
+| 0.9.1 | &gt;=1.0 | 2026-12-06 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-openai-compatible/releases/download/v0.9.1/openai-compatible-0.9.1.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-openai-compatible/releases/tag/v0.9.1) |
 | 0.9.0 | &gt;=9.1 | 2026-11-12 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-openai-compatible/releases/download/v0.9.0/openai-compatible-0.9.0.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-openai-compatible/releases/tag/v0.9.0) |
 
 ## Changelog
+
+### v0.9.1
+
+*2026-12-06 · manual slides and SlideMage 1.0*
+
+The plugin brings two slides for the SlideMage manual and states the SlideMage it needs in the current numbering.
+
+NEW: Two slides about the plugin in the SlideMage manual, and SlideMage's current version numbering.
+- What the plugin adds, which servers it works with, and what leaves your computer.
+- How to set up a server, its key and its models.
+- SlideMage 1.3 and later adds them to the manual while the plugin is installed; older SlideMage installs the plugin without them.
+- The plugin states the SlideMage it needs as "&gt;=1.0", in the current numbering, instead of "&gt;=9.1" from the numbering before SlideMage v0.11.0; SlideMage from v1.0.1 on would read that old form as SlideMage 9.1 and turn the plugin off.
 
 ### v0.9.0
 

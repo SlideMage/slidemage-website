@@ -9,19 +9,19 @@
 
 Nothing beyond SlideMage.
 
-Works with SlideMage &gt;=0.13.31.
+Works with SlideMage &gt;=1.0.
 
 ## Installing
 
 In SlideMage: **Settings → Plugins** or **Help → Plugins…**.
 
-By hand: download [Exam Forge 0.10.2](https://github.com/SlideMage/slidemage-plugin-exam-forge/releases/download/v0.10.2/exam-forge-0.10.2.smplugin) (108 kB), then choose **Settings → Plugins → Install from file…**.
+By hand: download [Exam Forge 0.14.1](https://github.com/SlideMage/slidemage-plugin-exam-forge/releases/download/v0.14.1/exam-forge-0.14.1.smplugin) (108 kB), then choose **Settings → Plugins → Install from file…**.
 
 ## About this plugin
 
 A [SlideMage](https://slidemage.org) plugin for writing exam questions for a deck and assembling exams.
 
-**Open:** Deck menu → **Exam Forge…** · **Requires:** SlideMage 0.13.18 or later
+**Open:** Deck menu → **Exam Forge…** · **Requires:** SlideMage 1.0 or later
 
 ## Questions
 
@@ -98,9 +98,77 @@ Banks from versions before 0.10.0 are upgraded when written, and older versions 
 
 | Version | SlideMage | Released | Download |
 |---|---|---|---|
+| 0.14.1 | &gt;=1.0 | 2026-12-06 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-exam-forge/releases/download/v0.14.1/exam-forge-0.14.1.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-exam-forge/releases/tag/v0.14.1) |
+| 0.14.0 | &gt;=1.0 | 2026-12-06 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-exam-forge/releases/download/v0.14.0/exam-forge-0.14.0.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-exam-forge/releases/tag/v0.14.0) |
 | 0.10.2 | &gt;=0.13.31 | 2026-11-03 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-exam-forge/releases/download/v0.10.2/exam-forge-0.10.2.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-exam-forge/releases/tag/v0.10.2) |
 
 ## Changelog
+
+### v0.14.1
+
+*2026-12-06 · manual slides*
+
+Exam Forge brings three slides for the SlideMage manual.
+
+NEW: Three slides about Exam Forge in the SlideMage manual.
+- The question bank and its questions.
+- Drafting with AI, answer rules and the exports.
+- Assembling, freezing and correcting an exam.
+- SlideMage 1.3 and later adds them to the manual while the plugin is installed; older SlideMage installs the plugin without them.
+
+### v0.14.0
+
+*2026-11-24 · slide references*
+
+Exam Forge tells SlideMage when a question still uses a slide.
+
+NEW: Requires SlideMage 1.0 or newer.
+- Replacing a duplicate slide by its original is refused while a question in a bank of this project links to it. The message names the bank and the question.
+- If a remembered bank folder is missing or a question file is unreadable, SlideMage refuses too and names the folder.
+
+### v0.13.0
+
+*2026-11-07 · shared theme*
+
+Exam Forge follows SlideMage's theme and standard controls.
+
+NEW: Requires SlideMage 0.14.36 or newer.
+- Colours, type, spacing, icons and corners come from the host theme; fields, captions and selected rows use the standard kit treatments.
+- Correct answers use the theme's green background and border. Revision chips use the host's monospace option, and topic pencils use its faint state.
+- New topics choose blue, green, teal, pink or slate. Existing red topics keep their saved colour name and display pink, reserving red for errors.
+
+### v0.12.0
+
+*2026-11-05 · the window's new look*
+
+The Exam Forge window looks like its design, in light and dark.
+
+NEW: The window looks like the design: header, framed fields, answer cards.
+- Answers are cards: a correct answer is green with a ✓. The rationale is a quieter line under its answer, and a small ✕ removes the answer.
+- A header shows Exam Forge and the deck, the Questions and Exam switch, and Check slides and Export with icons. The last slide check moves into the footer.
+- Text fields are framed on the card's colour, and the question field grows with its text.
+- The topics column has TOPICS and REVIEW labels, a mark for each row, and a count for unlinked questions; a topic's pencil stays faint until its row is pointed at, and a selected row is grey, not blue.
+- The middle column names the topic or view with one line about its order. Slides show their number in a small box, and questions are framed cards whose labels wrap instead of being cut off.
+- The editor's back link and its labels share one row; the labels are smaller, and an AI draft's label has a sparkle.
+
+### v0.11.0
+
+*2026-11-04 · simpler inside*
+
+Exam Forge is simpler inside; a few things you see follow from that.
+
+NEW: Changed slides are remembered, and a few things work more consistently.
+- Which slides changed under a question is saved with the question, so the Questions tab shows the right slides after a restart, not every linked slide until the next check.
+- Approve and freeze checks the slides once, while freezing. A changed slide still leads back to Review & swap, and the Questions tab shows it too.
+- Slide numbers and titles come from the instructor view, in the editor's linked slides and banner and in the Exam tab.
+- A slide linked by hand, from the slide grid or with Write question, is linked in the instructor view and the deck's language.
+- A question revised by Update with AI shows AI draft in the editor until it is reviewed, as its card does, and AI-assisted after that.
+- The questions on a slide are listed in the same order as in the exports. Retired ones still come last.
+- A successful AI draft is reported once, as a toast. Problems appear as messages; the line under the tabs shows only the slide check.
+- The exam documents' maths note now reads "Check that it enters correctly in the exam software".
+- Removed: the notice about exam questions without a linked slide, which only old banks could trigger, and "Earlier text not stored" in Review changes.
+
+BREAKING: Every file in the question folder starts again at format version 1, and exam questions are now stored as "exam". Question folders made by development versions of Exam Forge do not open; start a new question folder for each deck.
 
 ### v0.10.2
 

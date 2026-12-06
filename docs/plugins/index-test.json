@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-03T08:32:47Z",
+  "generated": "2026-12-06T23:02:20Z",
   "plugins_page": "https://slidemage.org/plugins/",
   "plugins": [
     {
@@ -20,6 +20,26 @@
         "Anthropic: api.anthropic.com and Claude Code's own connections"
       ],
       "releases": [
+        {
+          "version": "1.6.2",
+          "api_version": 1,
+          "requires_slidemage": ">=1.0",
+          "url": "https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.6.2/claude-1.6.2.smplugin",
+          "sha256": "6b1ccf5b9315534a09520c585ee0004f9aa7fd855489b10cb1bca143cf336edf",
+          "size": 59237,
+          "published": "2026-12-06",
+          "notes_url": "https://github.com/SlideMage/slidemage-plugin-claude/releases/tag/v1.6.2"
+        },
+        {
+          "version": "1.6.1",
+          "api_version": 1,
+          "requires_slidemage": ">=1.0",
+          "url": "https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.6.1/claude-1.6.1.smplugin",
+          "sha256": "53fd8a805c8d9551c3e99749eb063090c34fd0d902a7e6a26d2e37ccd31236a5",
+          "size": 56246,
+          "published": "2026-12-06",
+          "notes_url": "https://github.com/SlideMage/slidemage-plugin-claude/releases/tag/v1.6.1"
+        },
         {
           "version": "1.6.0",
           "api_version": 1,
@@ -110,6 +130,16 @@
       ],
       "releases": [
         {
+          "version": "1.0.4",
+          "api_version": 1,
+          "requires_slidemage": ">=1.3",
+          "url": "https://github.com/SlideMage/slidemage-plugin-ollama/releases/download/v1.0.4/ollama-1.0.4.smplugin",
+          "sha256": "495e85e119a547855e6bf7c2dde0831cfd4ba733bcca4c0d36e508fe8e826d88",
+          "size": 35370,
+          "published": "2026-12-06",
+          "notes_url": "https://github.com/SlideMage/slidemage-plugin-ollama/releases/tag/v1.0.4"
+        },
+        {
           "version": "1.0.3",
           "api_version": 1,
           "requires_slidemage": ">=1.0",
@@ -169,6 +199,16 @@
       ],
       "releases": [
         {
+          "version": "1.0.4",
+          "api_version": 1,
+          "requires_slidemage": ">=1.0",
+          "url": "https://github.com/SlideMage/slidemage-plugin-campusonline/releases/download/v1.0.4/campusonline-1.0.4.smplugin",
+          "sha256": "b4a62a8ff757aa350846dbe74463389c4d1f29851afca3a19401aa0eeaeb2d0e",
+          "size": 34876,
+          "published": "2026-12-06",
+          "notes_url": "https://github.com/SlideMage/slidemage-plugin-campusonline/releases/tag/v1.0.4"
+        },
+        {
           "version": "1.0.3",
           "api_version": 1,
           "requires_slidemage": ">=1.0",
@@ -224,6 +264,26 @@
       "network": [],
       "releases": [
         {
+          "version": "0.14.1",
+          "api_version": 1,
+          "requires_slidemage": ">=1.0",
+          "url": "https://github.com/SlideMage/slidemage-plugin-exam-forge/releases/download/v0.14.1/exam-forge-0.14.1.smplugin",
+          "sha256": "920aabf642be02037b4406d5c3ffef9a126c5900602e45d916f07f080770c439",
+          "size": 110956,
+          "published": "2026-12-06",
+          "notes_url": "https://github.com/SlideMage/slidemage-plugin-exam-forge/releases/tag/v0.14.1"
+        },
+        {
+          "version": "0.14.0",
+          "api_version": 1,
+          "requires_slidemage": ">=1.0",
+          "url": "https://github.com/SlideMage/slidemage-plugin-exam-forge/releases/download/v0.14.0/exam-forge-0.14.0.smplugin",
+          "sha256": "24699aa6edcf7bbb59d8e2a09f51b0e9d7a9a4c0f913caab17665ff71a5b5852",
+          "size": 108132,
+          "published": "2026-12-06",
+          "notes_url": "https://github.com/SlideMage/slidemage-plugin-exam-forge/releases/tag/v0.14.0"
+        },
+        {
           "version": "0.10.2",
           "api_version": 1,
           "requires_slidemage": ">=0.13.31",
@@ -253,6 +313,16 @@
       ],
       "releases": [
         {
+          "version": "0.9.1",
+          "api_version": 1,
+          "requires_slidemage": ">=1.0",
+          "url": "https://github.com/SlideMage/slidemage-plugin-openai-compatible/releases/download/v0.9.1/openai-compatible-0.9.1.smplugin",
+          "sha256": "21c06727b2a4e300ebdc2c96495ceb8c63481e1d8e7ab86adb5dbe1283ce207d",
+          "size": 27917,
+          "published": "2026-12-06",
+          "notes_url": "https://github.com/SlideMage/slidemage-plugin-openai-compatible/releases/tag/v0.9.1"
+        },
+        {
           "version": "0.9.0",
           "api_version": 1,
           "requires_slidemage": ">=9.1",
@@ -277,6 +347,15 @@
       "maintainer": "Stefan Palan",
       "recommended": false,
       "releases": [
+        {
+          "version": "1.0.1",
+          "requires_slidemage": ">=1.3",
+          "url": "https://github.com/SlideMage/slidemage-citation-apa/releases/download/v1.0.1/apa-1.0.1.smcite",
+          "sha256": "cb21583c248f01433ea47605f322b9238107b1411c3660fc346dde872f447b18",
+          "size": 70723,
+          "published": "2026-12-06",
+          "notes_url": "https://github.com/SlideMage/slidemage-citation-apa/releases/tag/v1.0.1"
+        },
         {
           "version": "1.0.0",
           "requires_slidemage": ">=0.13.0",
@@ -308,6 +387,15 @@
       ],
       "releases": [
         {
+          "version": "1.0.2",
+          "requires_slidemage": ">=1.3",
+          "url": "https://github.com/SlideMage/slidemage-citation-chicago/releases/download/v1.0.2/chicago-1.0.2.smcite",
+          "sha256": "3bd1fd9c9809650d07618d5042a1eae99f02b132e4d9702616f31f4dada2b5dc",
+          "size": 74006,
+          "published": "2026-12-06",
+          "notes_url": "https://github.com/SlideMage/slidemage-citation-chicago/releases/tag/v1.0.2"
+        },
+        {
           "version": "1.0.1",
           "requires_slidemage": ">=0.13.0",
           "url": "https://github.com/SlideMage/slidemage-citation-chicago/releases/download/v1.0.1/chicago-1.0.1.smcite",
@@ -338,6 +426,15 @@
       "maintainer": "Stefan Palan",
       "recommended": false,
       "releases": [
+        {
+          "version": "1.0.1",
+          "requires_slidemage": ">=1.3",
+          "url": "https://github.com/SlideMage/slidemage-citation-harvard/releases/download/v1.0.1/harvard-1.0.1.smcite",
+          "sha256": "ce0606ab3d554f3e8b7c907146a3caa5e356d8137ad80ae06af31f7200e05aed",
+          "size": 70104,
+          "published": "2026-12-06",
+          "notes_url": "https://github.com/SlideMage/slidemage-citation-harvard/releases/tag/v1.0.1"
+        },
         {
           "version": "1.0.0",
           "requires_slidemage": ">=0.13.0",

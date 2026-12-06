@@ -14,7 +14,7 @@ Plugins add features to SlideMage. SlideMage works without any of them; install 
     **Needs:** Claude Code installed and signed in, or an Anthropic API key  
     **Contacts:** Anthropic: api.anthropic.com and Claude Code's own connections
 
-    Version 1.6.0 · SlideMage &gt;=1.0 · by Jürgen Fleiß
+    Version 1.6.2 · SlideMage &gt;=1.0 · by Jürgen Fleiß
 
 -   ![](ollama/icon.svg){ width="40" } **[Ollama](ollama/index.md)** · *Recommended*
 
@@ -23,7 +23,7 @@ Plugins add features to SlideMage. SlideMage works without any of them; install 
     **Needs:** Ollama installed  
     **Contacts:** The Ollama server you set (by default on this computer)
 
-    Version 1.0.3 · SlideMage &gt;=1.0 · by Stefan Palan
+    Version 1.0.4 · SlideMage &gt;=1.3 · by Stefan Palan
 
 -   ![](campusonline/icon.svg){ width="40" } **[CampusOnline](campusonline/index.md)**
 
@@ -32,7 +32,7 @@ Plugins add features to SlideMage. SlideMage works without any of them; install 
     **Needs:** A CAMPUSonline course page  
     **Contacts:** The CAMPUSonline server of the linked course
 
-    Version 1.0.3 · SlideMage &gt;=1.0 · by Jürgen Fleiß
+    Version 1.0.4 · SlideMage &gt;=1.0 · by Jürgen Fleiß
 
 -   ![](exam-forge/icon.svg){ width="40" } **[Exam Forge](exam-forge/index.md)**
 
@@ -41,7 +41,7 @@ Plugins add features to SlideMage. SlideMage works without any of them; install 
     **Needs:** nothing beyond SlideMage  
     **Contacts:** none, nothing leaves your computer
 
-    Version 0.10.2 · SlideMage &gt;=0.13.31 · by Jürgen Fleiß
+    Version 0.14.1 · SlideMage &gt;=1.0 · by Jürgen Fleiß
 
 -   ![](openai-compatible/icon.svg){ width="40" } **[OpenAI-compatible](openai-compatible/index.md)**
 
@@ -50,7 +50,7 @@ Plugins add features to SlideMage. SlideMage works without any of them; install 
     **Needs:** An API key for your chosen server, unless it runs locally without one  
     **Contacts:** The OpenAI-compatible server you choose
 
-    Version 0.9.0 · SlideMage &gt;=9.1 · by Jürgen Fleiß
+    Version 0.9.1 · SlideMage &gt;=1.0 · by Jürgen Fleiß
 
 </div>
 <!-- catalogue:cards:end -->

@@ -11,13 +11,13 @@
 
 - Ollama installed
 
-Works with SlideMage &gt;=1.0.
+Works with SlideMage &gt;=1.3.
 
 ## Installing
 
 In SlideMage: **Settings → Plugins** or **Help → Plugins…**.
 
-By hand: download [Ollama 1.0.3](https://github.com/SlideMage/slidemage-plugin-ollama/releases/download/v1.0.3/ollama-1.0.3.smplugin) (32 kB), then choose **Settings → Plugins → Install from file…**.
+By hand: download [Ollama 1.0.4](https://github.com/SlideMage/slidemage-plugin-ollama/releases/download/v1.0.4/ollama-1.0.4.smplugin) (35 kB), then choose **Settings → Plugins → Install from file…**.
 
 ## About this plugin
 
@@ -45,12 +45,19 @@ and `localhost` always connect directly. An HTTP proxy can see requests sent to 
 
 | Version | SlideMage | Released | Download |
 |---|---|---|---|
+| 1.0.4 | &gt;=1.3 | 2026-12-06 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-ollama/releases/download/v1.0.4/ollama-1.0.4.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-ollama/releases/tag/v1.0.4) |
 | 1.0.3 | &gt;=1.0 | 2026-11-28 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-ollama/releases/download/v1.0.3/ollama-1.0.3.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-ollama/releases/tag/v1.0.3) |
 | 1.0.2 | &gt;=9.1 | 2026-11-03 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-ollama/releases/download/v1.0.2/ollama-1.0.2.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-ollama/releases/tag/v1.0.2) |
 | 1.0.1 | &gt;=9.1 | 2026-10-29 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-ollama/releases/download/v1.0.1/ollama-1.0.1.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-ollama/releases/tag/v1.0.1) |
 | 1.0.0 | &gt;=9.1 | 2026-10-29 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-ollama/releases/download/v1.0.0/ollama-1.0.0.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-ollama/releases/tag/v1.0.0) |
 
 ## Changelog
+
+### v1.0.4
+
+*2026-12-06 · manual slides*
+
+The plugin brings three slides for the SlideMage manual: what local AI models through Ollama are, how to set it up, and how to manage the models. SlideMage adds them to the manual when the plugin is installed and removes them when it is uninstalled. This release needs SlideMage 1.3 or later; older SlideMage keeps offering v1.0.3.
 
 ### v1.0.3
 
