@@ -52,6 +52,7 @@ SCHEMA = ROOT / "schema" / "plugins-index.schema.json"
 PINS = ROOT / "catalogue" / "pins.json"
 THEME_PINS = ROOT / "catalogue" / "theme-pins.json"
 CITATION_PINS = ROOT / "catalogue" / "citation-pins.json"
+MANUAL_BLOCKS = ROOT / "catalogue" / "manual-id-blocks.toml"
 HEARTBEAT = ROOT / "catalogue" / "last-run.txt"
 OUT = ROOT / "docs" / "plugins"
 THEME_OUT = ROOT / "docs" / "themes"
@@ -83,6 +84,11 @@ VERSION_RE = re.compile(r"^\d+\.\d+\.\d+$")
 TAG_RE = re.compile(r"^v(\d+\.\d+\.\d+)$")
 RANGE_RE = re.compile(r"^(>=|<=|==|<|>)\s*\d+(\.\d+){0,2}(\s*,\s*(>=|<=|==|<|>)\s*\d+(\.\d+){0,2})*$")
 REPO_RE = re.compile(r"^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$")
+# An extension's manual-slide id block (manual_block in its manifest, SlideMage 1.3 and later): a digit 3 to 9 and a
+# letter other than e (SlideMage's src/slidemage/manual_slides.py). Each block is reserved for one extension in
+# catalogue/manual-id-blocks.toml as "<block>" = "<kind>:<id>".
+MANUAL_BLOCK_RE = re.compile(r"^[3-9][a-df-z]$")
+MANUAL_OWNER_RE = re.compile(r"^(plugin|theme|citation):[a-z][a-z0-9-]{1,31}$")
 # SlideMage numbered its versions 2.x to 10.x before v0.11.0 and reads such a first part as 0.x (">=9.0" is 0.9).
 # From SlideMage v1.0.0 on (2026-11-28) a release must use the current numbering, or a range like ">=2.0" would
 # be read as 0.2 once a real SlideMage 2 exists; releases published before keep their old ranges.
@@ -241,6 +247,47 @@ def load_registry(text: str, table: str = "plugin") -> list[dict]:
     return entries
 
 
+def load_manual_blocks(text: str) -> dict[str, str]:
+    """catalogue/manual-id-blocks.toml: the extension ("<kind>:<id>") each manual id block is reserved for."""
+    try:
+        blocks = tomllib.loads(text)
+    except tomllib.TOMLDecodeError as exc:
+        raise RegistryError(f"manual-id-blocks.toml does not parse: {exc}") from exc
+    owners = {}
+    for block, owner in blocks.items():
+        if not MANUAL_BLOCK_RE.match(block):
+            raise RegistryError(f"manual-id-blocks.toml: {block!r} is not a block (a digit 3-9 and a letter other "
+                                "than e)")
+        if not isinstance(owner, str) or not MANUAL_OWNER_RE.match(owner):
+            raise RegistryError(f"manual-id-blocks.toml: {block} must name its extension as \"<kind>:<id>\", kind "
+                                "plugin, theme or citation")
+        if owner in owners:
+            raise RegistryError(f"manual-id-blocks.toml: {owner} has two blocks, {owners[owner]} and {block}")
+        owners[owner] = block
+    return blocks
+
+
+def manual_blocks() -> dict[str, str]:
+    """The reserved manual id blocks; none when the file is missing."""
+    return load_manual_blocks(MANUAL_BLOCKS.read_text(encoding="utf-8")) if MANUAL_BLOCKS.exists() else {}
+
+
+def check_manual_block(manifest: dict, owner: str, problems: list[str]) -> None:
+    """A manifest's manual_block, if it has one, must be reserved for `owner` ("<kind>:<id>")."""
+    if "manual_block" not in manifest:
+        return
+    block = manifest["manual_block"]
+    if not isinstance(block, str) or not MANUAL_BLOCK_RE.match(block):
+        problems.append("manual_block is a digit 3-9 and a letter other than e, such as \"3b\"")
+        return
+    holder = manual_blocks().get(block)
+    if holder is None:
+        problems.append(f"manual_block {block} is not reserved: add \"{block}\" = \"{owner}\" to "
+                        "catalogue/manual-id-blocks.toml")
+    elif holder != owner:
+        problems.append(f"manual_block {block} is reserved for {holder}")
+
+
 def old_scheme(span: str) -> bool:
     """True when a requires_slidemage range names a version in the numbering before v0.11.0 (first part 2 to 10)."""
     return any(2 <= int(first) <= 10 for first in OLD_SCHEME_FIRST.findall(span))
@@ -327,6 +374,7 @@ def check_manifest(manifest: dict, pid: str, version: str) -> list[str]:
         if not isinstance(lines, list) or not all(isinstance(s, str) and 1 <= len(s) <= 120 for s in lines):
             problems.append(f"{key} must be a list of lines of 1 to 120 characters")
     check_needs(manifest, problems, programs=True)
+    check_manual_block(manifest, f"plugin:{pid}", problems)
     return problems
 
 
@@ -372,6 +420,7 @@ def check_theme_manifest(manifest: dict, tid: str, version: str) -> list[str]:
     if not isinstance(layout, str) or not LAYOUT_RE.match(layout):
         problems.append("layout must be fira, lmsans, lmroman or the name of the package's own layout profile")
     check_needs(manifest, problems, programs=False)
+    check_manual_block(manifest, f"theme:{tid}", problems)
     return problems
 
 
@@ -469,6 +518,7 @@ def check_citation_manifest(manifest: dict, cid: str, version: str) -> list[str]
     if not isinstance(homepage, str) or not homepage.startswith(("https://", "http://")):
         problems.append("homepage must be an http or https URL")
     check_needs(manifest, problems, programs=False)
+    check_manual_block(manifest, f"citation:{cid}", problems)
     return problems
 
 
@@ -1064,6 +1114,7 @@ def main(argv: list[str] | None = None, gh: GitHub | None = None) -> int:
         theme_registry = load_registry(REGISTRY.read_text(encoding="utf-8"), "theme")
         citation_registry = load_registry(REGISTRY.read_text(encoding="utf-8"), "citation")
         base = site_url()
+        manual_blocks()
     except RegistryError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

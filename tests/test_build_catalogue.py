@@ -337,3 +337,30 @@ def test_releases_from_slidemage_1_0_on_must_use_the_current_numbering(site, req
 def test_old_scheme_reads_the_first_part_of_every_bound():
     assert bc.old_scheme(">=9.0") and bc.old_scheme(">=0.17, <10") and bc.old_scheme("==2")
     assert not bc.old_scheme(">=1.0") and not bc.old_scheme(">=0.9, <1.5") and not bc.old_scheme(">=11.0")
+
+
+def test_the_reserved_manual_id_blocks_load():
+    assert bc.manual_blocks()["3b"] == "plugin:ollama"
+
+
+@pytest.mark.parametrize("text", ['"3e" = "plugin:a"', '"2b" = "plugin:ab"', '"3b" = "ollama"',
+                                  '"3b" = "font:ab"', '"3b" = "plugin:ab"\n"3c" = "plugin:ab"', '"3b" = ['])
+def test_a_broken_block_file_fails_the_run(text):
+    with pytest.raises(bc.RegistryError):
+        bc.load_manual_blocks(text)
+
+
+def test_a_release_may_only_use_a_manual_block_reserved_for_it(tmp_path, monkeypatch):
+    blocks = tmp_path / "manual-id-blocks.toml"
+    blocks.write_text('"3b" = "plugin:hello"\n"3c" = "theme:uni-graz"\n', encoding="utf-8")
+    monkeypatch.setattr(bc, "MANUAL_BLOCKS", blocks)
+
+    assert bc.inspect_asset(smplugin(), "hello", "0.1.0")[1] == []
+    assert bc.inspect_asset(smplugin(manual_block="3b"), "hello", "0.1.0")[1] == []
+    for block, problem in (("3c", "reserved for theme:uni-graz"), ("3d", "not reserved"), ("3e", "a digit 3-9")):
+        manifest, problems = bc.inspect_asset(smplugin(manual_block=block), "hello", "0.1.0")
+        assert manifest is None and len(problems) == 1 and problem in problems[0]
+    for owner, block, ok in (("theme:uni-graz", "3c", True), ("citation:uni-graz", "3c", False)):
+        problems = []
+        bc.check_manual_block({"manual_block": block}, owner, problems)
+        assert (problems == []) is ok
