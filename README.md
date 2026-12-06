@@ -13,12 +13,12 @@ mkdocs serve
 Content is in `docs/`. The paths `/plugins/` and `/plugins/<id>/` are opened by the SlideMage app; keep them
 stable.
 
-## Plugin catalogue
+## Plugin catalog
 
 SlideMage reads `/plugins/index.json`; `/plugins/index-test.json` adds the hidden test plugins.
 
 - `registry/plugins.toml`: the approved plugins. Adding an entry, by a reviewed pull request, is the approval.
-- `tools/build_catalogue.py`: builds both catalogues from the plugins' GitHub releases, pins every published
+- `tools/build_catalog.py`: builds both catalogs from the plugins' GitHub releases, pins every published
   asset's SHA-256 in `catalogue/pins.json` and copies the icons. Validated against
   `schema/plugins-index.schema.json`, which the deploy publishes at its `$id`
   (`https://slidemage.org/schema/plugins-index-1.json`).
@@ -33,12 +33,12 @@ SlideMage reads `/plugins/index.json`; `/plugins/index-test.json` adds the hidde
 - `docs/plugins/submit.md` (`/plugins/submit/`): the conventions and the review for plugin authors, with
   the pull request template (`.github/pull_request_template.md`) and the "Submit a plugin" issue form
   (`.github/ISSUE_TEMPLATE/submit-plugin.yml`). The id `submit` is reserved for it.
-- `.github/workflows/build-catalogue.yml`: runs the builder hourly (and on "Run workflow"), commits and deploys
+- `.github/workflows/build-catalog.yml`: runs the builder hourly (and on "Run workflow"), commits and deploys
   when something changed, opens an issue when a published asset changes, and keeps the schedule alive with a
   monthly heartbeat (`catalogue/last-run.txt`). On pull requests it runs the tests and builds against the
   proposed registry without publishing.
 
-Run it locally with `pip install -r requirements-catalogue.txt` and `python tools/build_catalogue.py --check`;
+Run it locally with `pip install -r requirements-catalog.txt` and `python tools/build_catalog.py --check`;
 tests with `pytest tests`.
 
 Content is licensed under CC BY-SA 4.0 (`LICENSE`).

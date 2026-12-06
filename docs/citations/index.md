@@ -25,7 +25,7 @@ Or in a single deck, before `\SMUseBibliography`:
 
 ## Available citation formats
 
-<!-- catalogue:cards:start -->
+<!-- catalog:cards:start -->
 <div class="grid cards" markdown>
 
 -   **[SlideMage house format](default/index.md)** · *Built in*
@@ -62,4 +62,4 @@ Or in a single deck, before `\SMUseBibliography`:
     Version 1.0.1 · SlideMage &gt;=1.3 · by Stefan Palan
 
 </div>
-<!-- catalogue:cards:end -->
+<!-- catalog:cards:end -->

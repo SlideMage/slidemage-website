@@ -1,4 +1,4 @@
-"""needs_tex and needs_programs in the catalogue: checked as the app checks them, copied from the newest release
+"""needs_tex and needs_programs in the catalog: checked as the app checks them, copied from the newest release
 into the entry, and shown on the plugin and citation pages."""
 import io
 import sys
@@ -9,13 +9,13 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-import build_catalogue as bc  # noqa: E402
+import build_catalog as bc  # noqa: E402
 import citation_pages  # noqa: E402
 import plugin_pages  # noqa: E402
-from test_build_catalogue import HELLO, FakeGitHub, catalogue, registry, smplugin  # noqa: E402
-from test_build_catalogue_citations import CITATION, citations, release, smcite  # noqa: E402
-from test_build_catalogue_citations import site  # noqa: E402,F401 -- the fixture
-from test_build_catalogue_themes import smtheme  # noqa: E402
+from test_build_catalog import HELLO, FakeGitHub, catalog, registry, smplugin  # noqa: E402
+from test_build_catalog_citations import CITATION, citations, release, smcite  # noqa: E402
+from test_build_catalog_citations import site  # noqa: E402,F401 -- the fixture
+from test_build_catalog_themes import smtheme  # noqa: E402
 
 CHICAGO = ('needs_tex = [{file = "biblatex-chicago.sty", package = "biblatex-chicago", '
            'debian = "texlive-bibtex-extra", fedora = "texlive-biblatex-chicago"}]\n')
@@ -39,7 +39,7 @@ def test_a_citation_format_s_needs_reach_its_entry_and_page(site):
     entry = citations(site)[0]
     assert entry["needs_tex"] == [{"file": "biblatex-chicago.sty", "package": "biblatex-chicago",
                                    "debian": "texlive-bibtex-extra", "fedora": "texlive-biblatex-chicago"}]
-    assert bc.validate(catalogue(site)) == []
+    assert bc.validate(catalog(site)) == []
     page = citation_pages.page(entry, {"tag": "v1.0.0", "readme": "", "changelog": ""}, "o/ieee")
     assert "## Requirements" in page and "`biblatex-chicago`" in page
 
@@ -62,10 +62,10 @@ def test_a_plugin_s_tex_packages_and_programs_reach_its_entry_and_page(site):
                                    'optional = true}]\n')})
     registry(site, HELLO)
     assert bc.main([], gh) == 0
-    entry = catalogue(site)["plugins"][0]
+    entry = catalog(site)["plugins"][0]
     assert entry["needs_programs"] == ["pandoc"]
     assert entry["needs_tex"] == [{"file": "x.sty", "package": "x", "optional": True}]
-    assert bc.validate(catalogue(site)) == []
+    assert bc.validate(catalog(site)) == []
     lines = plugin_pages.tex_needs(entry)
     assert any("`x`" in line for line in lines) and any("`pandoc`" in line for line in lines)
 

@@ -1,4 +1,4 @@
-"""Build the plugin catalogue from registry/plugins.toml.
+"""Build the plugin catalog from registry/plugins.toml.
 
 Writes docs/plugins/index.json (listed plugins) and docs/plugins/index-test.json (listed and hidden ones),
 pins every published asset's SHA-256 in catalogue/pins.json, copies plugin icons to docs/plugins/<id>/,
@@ -7,7 +7,7 @@ docs/plugins/index.md, and keeps catalogue/last-run.txt as a monthly heartbeat. 
 block the others.
 
 Themes (SlideMage slide templates, [[theme]] in the registry, packed as .smtheme) are listed the same way under
-"themes" in both catalogues, but only when there is one: nothing is written for a registry without themes. Their
+"themes" in both catalogs, but only when there is one: nothing is written for a registry without themes. Their
 pins go to catalogue/theme-pins.json, the preview.png inside a package to docs/themes/<id>/preview.png; there are
 no theme pages or cards.
 
@@ -15,14 +15,14 @@ Citation formats (biblatex styles, [[citation]] in the registry, packed as .smci
 "citations", with the same "only when there is one" rule. Their pins go to catalogue/citation-pins.json, the
 preview.png inside a package to docs/citations/<id>/preview.png. Each listed format also gets a page,
 docs/citations/<id>/index.md (tools/citation_pages.py), and a card on the hand-written docs/citations/index.md,
-between its catalogue:cards markers.
+between its catalog:cards markers.
 
-    python tools/build_catalogue.py                 build and write
-    python tools/build_catalogue.py --full-check    also re-hash every pinned asset (once a day)
-    python tools/build_catalogue.py --check         build and validate, write nothing (pull requests)
+    python tools/build_catalog.py                 build and write
+    python tools/build_catalog.py --full-check    also re-hash every pinned asset (once a day)
+    python tools/build_catalog.py --check         build and validate, write nothing (pull requests)
     --report FILE                                   the problems found, as JSON
 
-Exit status 1 when the registry or the catalogue as a whole is invalid; with --check also when a registry
+Exit status 1 when the registry or the catalog as a whole is invalid; with --check also when a registry
 plugin has no release that can be listed.
 """
 from __future__ import annotations
@@ -65,14 +65,14 @@ ID_RE = re.compile(r"^[a-z][a-z0-9-]{1,31}$")
 # SlideMage's src/slidemage/plugins/manifest.py, the ones a valid id can spell); the app refuses them.
 RESERVED_IDS = {
     "submit": "a page of the website",
-    **dict.fromkeys(("settings", "secrets", "pending", "staging", "old", "state", "catalogue",
+    **dict.fromkeys(("settings", "secrets", "pending", "staging", "old", "state", "catalogue", "catalog",  # american-english: allow (the old id stays reserved)
                      "last-update-check", "offer-seen", "migrations-seen"), "SlideMage's own storage"),
 }
 # Ids no theme may have: the templates SlideMage ships (a theme cannot replace one) and "submit", where a theme's
 # page would go (/themes/submit/).
 RESERVED_THEME_IDS = {
     "submit": "a page of the website",
-    **dict.fromkeys(("slidemage", "greyscale"), "a template SlideMage ships"),
+    **dict.fromkeys(("slidemage", "grayscale"), "a template SlideMage ships"),
 }
 # Ids no citation format may have: "default", SlideMage's own house format (a package cannot replace it), and
 # "submit", where a citation format's page would go (/citations/submit/).
@@ -109,7 +109,7 @@ MANIFEST_KEYS = ("name", "summary", "license", "needs", "network", "api_version"
 THEME_MANIFEST_KEYS = ("name", "summary", "license", "requires_slidemage", "layout")
 CITATION_MANIFEST_KEYS = ("name", "summary", "license", "requires_slidemage")
 # What a package needs from the TeX distribution (all kinds) and as programs (plugins only), optional in every
-# manifest. The catalogue copies them from the newest release, so the app can name them before it downloads anything.
+# manifest. The catalog copies them from the newest release, so the app can name them before it downloads anything.
 # The rules are the app's (src/slidemage/tex_needs.py): what the app would refuse is refused here.
 NEEDS_TEX, NEEDS_PROGRAMS = "needs_tex", "needs_programs"
 NEEDS_FILE_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+-]{0,99}\.[A-Za-z0-9]{1,10}$")
@@ -137,7 +137,7 @@ CITATION_FILES = {"citation.toml", "LICENSE", "README.md", "CHANGELOG.md", "prev
 FRAMEWORK_FILES = frozenset({
     "SlideMage_base.tex", "SlideMage_bibliography_default.tex", "SlideMage_citation_default.tex",
     "SlideMage_layout_fira.tex", "SlideMage_layout_lmroman.tex", "SlideMage_layout_lmsans.tex",
-    "SlideMage_setup.tex", "SlideMage_template_greyscale.tex", "SlideMage_template_slidemage.tex",
+    "SlideMage_setup.tex", "SlideMage_template_grayscale.tex", "SlideMage_template_slidemage.tex",
 })
 PREVIEW_BYTES = 1_000_000
 NETWORK_ERRORS = (urllib.error.URLError, OSError, ValueError)
@@ -154,7 +154,7 @@ class GitHub:
         self.token = token
 
     def _get(self, url: str, accept: str | None = None, auth: bool = False) -> bytes:
-        request = urllib.request.Request(url, headers={"User-Agent": "slidemage-catalogue"})
+        request = urllib.request.Request(url, headers={"User-Agent": "slidemage-catalog"})
         if accept:
             request.add_header("Accept", accept)
         if auth and self.token:
@@ -336,7 +336,7 @@ def check_needs(manifest: dict, problems: list[str], programs: bool) -> None:
 
 
 def needs_fields(manifest: dict) -> dict:
-    """The needs keys of a pinned manifest as catalogue entry fields: only the keys the schema knows, empty names
+    """The needs keys of a pinned manifest as catalog entry fields: only the keys the schema knows, empty names
     left out; nothing when the manifest declares none."""
     fields = {}
     if manifest.get(NEEDS_TEX):
@@ -636,7 +636,7 @@ def check_icon(path: str, data: bytes) -> str | None:
 
 def list_releases(entry: dict, releases: list[dict], gh: GitHub, pins: dict, today: str, full_check: bool,
                   report: Report, kind: Kind = PLUGIN, previews: dict | None = None) -> list[tuple[dict, dict]]:
-    """(catalogue release, GitHub release) for every release of one plugin (or theme) that can be listed, newest
+    """(catalog release, GitHub release) for every release of one plugin (or theme) that can be listed, newest
     first. Pins new versions into pins[id]; for a theme previews[version] gets the preview.png of each new one."""
     pid, who = entry["id"], f"{kind.prefix}{entry['id']}"
     plugin_pins = pins.setdefault(pid, {})
@@ -797,7 +797,7 @@ def fetch_material(entry: dict, tag: str, gh: GitHub, report: Report) -> dict | 
 
 def build(registry: list[dict], gh: GitHub, pins: dict, previous: dict[str, dict], site_url: str, today: str,
           full_check: bool, report: Report) -> tuple[list[dict], dict, dict]:
-    """Catalogue entries for every registry plugin with a listable release (hidden ones carry "_hidden"), the
+    """Catalog entries for every registry plugin with a listable release (hidden ones carry "_hidden"), the
     icons to write: {id: (extension, bytes) | None (none) | False (keep what is there)}, and the listed plugins'
     page material: {id: material | False (keep the page)}."""
     plugins, icons, materials = [], {}, {}
@@ -849,7 +849,7 @@ def build(registry: list[dict], gh: GitHub, pins: dict, previous: dict[str, dict
 
 def build_themes(registry: list[dict], gh: GitHub, pins: dict, previous: dict[str, dict], site_url: str,
                  today: str, full_check: bool, report: Report) -> tuple[list[dict], dict]:
-    """Catalogue entries for every registry theme with a listable release (hidden ones carry "_hidden"), and the
+    """Catalog entries for every registry theme with a listable release (hidden ones carry "_hidden"), and the
     previews to write: {id: bytes | None (none) | False (keep what is there)}. A preview is read from a package
     only when its version is pinned, so the newest version's preview stays until a newer one replaces it."""
     themes, previews = [], {}
@@ -896,7 +896,7 @@ def build_themes(registry: list[dict], gh: GitHub, pins: dict, previous: dict[st
 
 def build_citations(registry: list[dict], gh: GitHub, pins: dict, previous: dict[str, dict], site_url: str,
                     today: str, full_check: bool, report: Report) -> tuple[list[dict], dict]:
-    """Catalogue entries for every registry citation format with a listable release (hidden ones carry "_hidden"),
+    """Catalog entries for every registry citation format with a listable release (hidden ones carry "_hidden"),
     and the previews to write: {id: bytes | None (none) | False (keep what is there)}. A preview is read from a
     package only when its version is pinned, so the newest version's preview stays until a newer one replaces
     it."""
@@ -941,7 +941,7 @@ def build_citations(registry: list[dict], gh: GitHub, pins: dict, previous: dict
     return citations, previews
 
 
-def catalogue(plugins: list[dict], site_url: str, now: str, hidden: bool, themes: list[dict] = (),
+def catalog(plugins: list[dict], site_url: str, now: str, hidden: bool, themes: list[dict] = (),
              citations: list[dict] = ()) -> dict:
     keys = ("id", "name", "summary", "homepage", "source", "icon", "license", "maintainer", "recommended",
             "needs", "network", "needs_tex", "needs_programs", "releases")
@@ -982,8 +982,8 @@ def write_if_changed(path: Path, text: str) -> bool:
     return True
 
 
-def write_catalogue(path: Path, doc: dict) -> bool:
-    """Write the catalogue unless only "generated" would change, so a run without news commits nothing."""
+def write_catalog(path: Path, doc: dict) -> bool:
+    """Write the catalog unless only "generated" would change, so a run without news commits nothing."""
     if path.exists():
         old = json.loads(path.read_text(encoding="utf-8"))
         if {**old, "generated": None} == {**doc, "generated": None}:
@@ -1011,7 +1011,7 @@ def write_icons(icons: dict, keep: set[str]) -> None:
 
 def write_previews(previews: dict, keep: set[str], out_dir: Path = THEME_OUT) -> None:
     """Copy the themes' (or citation formats') previews to out_dir/<id>/preview.png; previews of entries no
-    longer in the catalogue go. Touches nothing without an entry."""
+    longer in the catalog go. Touches nothing without an entry."""
     for pid, picture in previews.items():
         path = out_dir / pid / "preview.png"
         if picture is False:
@@ -1089,7 +1089,7 @@ def previous_entries(key: str = "plugins") -> dict[str, dict]:
 
 
 def summary(report: Report, plugins: list[dict], themes: list[dict] = (), citations: list[dict] = ()) -> str:
-    lines = ["## Plugin catalogue", ""]
+    lines = ["## Plugin catalog", ""]
     for plugin in plugins:
         hidden = " (hidden)" if plugin["_hidden"] else ""
         lines.append(f"- **{plugin['id']}**{hidden}: {', '.join(r['version'] for r in plugin['releases'])}")
@@ -1145,8 +1145,8 @@ def main(argv: list[str] | None = None, gh: GitHub | None = None) -> int:
                                                          f"v{citation['releases'][0]['version']}", gh, report)
                           for citation in citations if not citation["_hidden"]}
     stamp = now.isoformat().replace("+00:00", "Z")
-    public = catalogue(plugins, base, stamp, False, themes, citations)
-    test = catalogue(plugins, base, stamp, True, themes, citations)
+    public = catalog(plugins, base, stamp, False, themes, citations)
+    test = catalog(plugins, base, stamp, True, themes, citations)
     invalid = validate(public) + validate(test)
 
     if args.report:
@@ -1155,7 +1155,7 @@ def main(argv: list[str] | None = None, gh: GitHub | None = None) -> int:
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as handle:
             handle.write(summary(report, plugins, themes, citations))
     if invalid:
-        print("error: the catalogue does not match the schema:\n  " + "\n  ".join(invalid), file=sys.stderr)
+        print("error: the catalog does not match the schema:\n  " + "\n  ".join(invalid), file=sys.stderr)
         return 1
     if args.check:
         listed = {plugin["id"] for plugin in plugins}
@@ -1176,8 +1176,8 @@ def main(argv: list[str] | None = None, gh: GitHub | None = None) -> int:
     if any(citation_pins.values()) or CITATION_PINS.exists():
         write_if_changed(CITATION_PINS, json.dumps(citation_pins, indent=2, sort_keys=True, ensure_ascii=False)
                          + "\n")
-    write_catalogue(OUT / "index.json", public)
-    write_catalogue(OUT / "index-test.json", test)
+    write_catalog(OUT / "index.json", public)
+    write_catalog(OUT / "index-test.json", test)
     write_icons(icons, {plugin["id"] for plugin in plugins})
     write_pages(plugins, materials)
     write_previews(previews, {theme["id"] for theme in themes}, THEME_OUT)

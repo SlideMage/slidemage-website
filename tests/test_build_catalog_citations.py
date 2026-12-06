@@ -1,4 +1,4 @@
-"""Citation formats in the catalogue builder: listing, pinning, the checks on a .smcite, previews, and no trace
+"""Citation formats in the catalog builder: listing, pinning, the checks on a .smcite, previews, and no trace
 without one."""
 import hashlib
 import io
@@ -12,8 +12,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-import build_catalogue as bc  # noqa: E402
-from test_build_catalogue import HELLO, SITE, FakeGitHub, catalogue, registry, smplugin  # noqa: E402
+import build_catalog as bc  # noqa: E402
+from test_build_catalog import HELLO, SITE, FakeGitHub, catalog, registry, smplugin  # noqa: E402
 
 PNG = b"\x89PNG\r\n\x1a\n" + b"\0" * 100
 CITATION = '[[citation]]\nid = "ieee"\nrepository = "o/ieee"\nmaintainer = "M"\nreleases = "all"\nyanked = []\n'
@@ -59,7 +59,7 @@ def release(gh, data, version="1.0.0", tag=None, name=None, **kwargs):
 
 
 def citations(site, name="index-test.json"):
-    return catalogue(site, name).get("citations", [])
+    return catalog(site, name).get("citations", [])
 
 
 def test_a_valid_citation_is_listed_and_pinned_apart_from_plugins(site):
@@ -81,7 +81,7 @@ def test_a_valid_citation_is_listed_and_pinned_apart_from_plugins(site):
     assert "ieee" not in json.loads((site / "catalogue" / "pins.json").read_text())
     assert (site / "docs" / "citations" / "ieee" / "preview.png").read_bytes() == PNG
     assert not (site / "docs" / "citations" / "ieee" / "index.md").exists()
-    assert bc.validate(catalogue(site)) == []
+    assert bc.validate(catalog(site)) == []
 
 
 def test_without_a_citation_nothing_about_citations_appears(site):
@@ -89,19 +89,19 @@ def test_without_a_citation_nothing_about_citations_appears(site):
     gh.release("o/hello", "v0.1.0", {"hello-0.1.0.smplugin": smplugin()})
     registry(site, HELLO)
     assert bc.main([], gh) == 0
-    assert "citations" not in catalogue(site) and "citations" not in catalogue(site, "index.json")
+    assert "citations" not in catalog(site) and "citations" not in catalog(site, "index.json")
     assert not (site / "catalogue" / "citation-pins.json").exists()
     assert not (site / "docs" / "citations").exists()
 
 
-def test_a_hidden_citation_is_only_in_the_test_catalogue(site):
+def test_a_hidden_citation_is_only_in_the_test_catalog(site):
     gh = FakeGitHub()
     release(gh, smcite())
     registry(site, CITATION + "hidden = true\n")
     assert bc.main([], gh) == 0
-    assert "citations" not in catalogue(site, "index.json")
+    assert "citations" not in catalog(site, "index.json")
     assert [c["id"] for c in citations(site)] == ["ieee"]
-    assert bc.validate(catalogue(site)) == []
+    assert bc.validate(catalog(site)) == []
 
 
 def test_a_previous_entry_is_kept_when_github_cannot_be_read(site):
@@ -201,7 +201,7 @@ def test_an_unusable_preview_leaves_the_citation_listed_without_it(site, picture
     assert not (site / "docs" / "citations" / "ieee" / "preview.png").exists()
 
 
-def test_a_citation_leaving_the_catalogue_loses_its_preview(site):
+def test_a_citation_leaving_the_catalog_loses_its_preview(site):
     gh = FakeGitHub()
     release(gh, smcite(files={"preview.png": PNG}))
     registry(site, CITATION)
@@ -209,7 +209,7 @@ def test_a_citation_leaving_the_catalogue_loses_its_preview(site):
     registry(site, CITATION.replace("yanked = []", 'yanked = ["1.0.0"]'))
     assert bc.main([], gh) == 0
     assert not (site / "docs" / "citations" / "ieee" / "preview.png").exists()
-    assert "citations" not in catalogue(site)
+    assert "citations" not in catalog(site)
 
 
 def test_a_run_without_news_changes_no_file(site):
@@ -239,7 +239,7 @@ def test_a_replaced_citation_asset_is_dropped_and_reported(site, tmp_path):
 @pytest.mark.parametrize("text", [
     CITATION + CITATION,                                        # listed twice
     CITATION.replace('"ieee"', '"IEEE"'),                       # invalid id
-    CITATION + "colour = 1\n",                                  # unknown key
+    CITATION + "color = 1\n",                                  # unknown key
     CITATION.replace('releases = "all"', 'releases = "some"'),
 ])
 def test_an_invalid_citation_registry_fails_the_whole_run(site, text):
@@ -299,8 +299,8 @@ def test_the_built_in_house_format_has_a_card_and_keeps_its_hand_written_page(si
     assert "Built in: comes with SlideMage, nothing to install" in cards
     assert (folder / "default" / "index.md").read_text() == "# House\n"
     assert (folder / "default" / "preview.png").read_bytes() == PNG
-    for name in ("index.json", "index-test.json"):      # never a catalogue entry
-        assert [c["id"] for c in catalogue(site, name).get("citations", [])] == ["ieee"]
+    for name in ("index.json", "index-test.json"):      # never a catalog entry
+        assert [c["id"] for c in catalog(site, name).get("citations", [])] == ["ieee"]
     registry(site, "")
     assert bc.main([], gh) == 0
     assert (folder / "default" / "index.md").exists() and "(default/index.md)" in (folder / "index.md").read_text()

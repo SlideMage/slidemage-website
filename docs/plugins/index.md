@@ -4,7 +4,7 @@ Plugins add features to SlideMage. SlideMage works without any of them; install 
 
 ## Available plugins
 
-<!-- catalogue:cards:start -->
+<!-- catalog:cards:start -->
 <div class="grid cards" markdown>
 
 -   ![](claude/icon.svg){ width="40" } **[Claude](claude/index.md)** · *Recommended*
@@ -53,7 +53,7 @@ Plugins add features to SlideMage. SlideMage works without any of them; install 
     Version 0.9.1 · SlideMage &gt;=1.0 · by Jürgen Fleiß
 
 </div>
-<!-- catalogue:cards:end -->
+<!-- catalog:cards:end -->
 
 ## Local or cloud AI?
 

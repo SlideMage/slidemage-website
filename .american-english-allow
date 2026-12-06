@@ -1,0 +1,12 @@
+# British spellings that stay, each with its reason (tools/check_american_english.py explains the format).
+# The checker lists the British spellings it looks for.
+tools/check_american_english.py
+# Legal text, left as written.
+LICENSE*
+# The data folder catalogue/ keeps its name: the hourly build commits there and other repositories and the manual
+# slides tooling name catalogue/manual-id-blocks.toml (renaming it is a separate, coordinated step).
+catalogue/*
+tools/build_catalog.py:catalogue
+tests/*:"catalogue"
+README.md:"catalogue"
+.github/workflows/build-catalog.yml:"catalogue"

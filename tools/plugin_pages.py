@@ -1,4 +1,4 @@
-"""Plugin pages (/plugins/<id>/) and the cards on /plugins/, from the catalogue and each plugin's website
+"""Plugin pages (/plugins/<id>/) and the cards on /plugins/, from the catalog and each plugin's website
 material: README.md, CHANGELOG.md and website/screenshots/ at the newest listed release.
 
 Plugin texts are third-party content rendered on this site, so they are defused before they reach MkDocs:
@@ -24,7 +24,7 @@ HTML_TAG = re.compile(r"</?[A-Za-z][A-Za-z0-9-]*(?:\s[^<>]*)?/?>")
 LINK = re.compile(r"\[([^\]]*)\]\(\s*([^)\s]*)([^)]*)\)")
 REFERENCE = re.compile(r"^(\s{0,3}\[[^\]]+\]:\s*)(\S+)(.*)$")
 ENTRY = re.compile(r"^(v\d+\.\d+\.\d+) \(([^,)]*)(?:,\s*([^)]*))?\):\s*(.*)$")
-CARDS_START, CARDS_END = "<!-- catalogue:cards:start -->", "<!-- catalogue:cards:end -->"
+CARDS_START, CARDS_END = "<!-- catalog:cards:start -->", "<!-- catalog:cards:end -->"
 NO_PLUGINS = """!!! note "No plugins listed yet"
     The first plugins are in preparation: **Ollama** (local AI models), **Claude** (AI in the cloud) and
     **CampusOnline** (course links and admin slides for CAMPUSonline courses). They'll be listed here once
@@ -194,7 +194,7 @@ def page(plugin: dict, material: dict, repo: str) -> str:
 
 
 def cards(plugins: list[dict]) -> str:
-    """The cards on /plugins/ for the listed plugins, recommended first as the catalogue orders them."""
+    """The cards on /plugins/ for the listed plugins, recommended first as the catalog orders them."""
     if not plugins:
         return NO_PLUGINS
     out = ['<div class="grid cards" markdown>', ""]
