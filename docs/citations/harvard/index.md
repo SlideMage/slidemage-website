@@ -88,7 +88,7 @@ A list on a slide is set in the theme's bibliography fonts, which are body size;
   set for web pages only.
 - A project's own copy of `SlideMage_citation_harvard.tex` wins over the installed one, which freezes a version.
 
-## License
+## Licence
 
 The TeX file is LPPL-1.3c-or-later; see `LICENSE`.
 

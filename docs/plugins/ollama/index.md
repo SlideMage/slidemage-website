@@ -34,7 +34,7 @@ address and the models installed there, and updates or deletes them.
 **Privacy.** When the server is on this computer, nothing leaves the computer: the prompts, the slides and the
 answers stay between SlideMage and Ollama. The plugin contacts only the server address you set, and only for the
 requests of the features above and the model list. If you point it at another machine, that machine gets the same
-requests. For remote servers the plugin honors `HTTP_PROXY` or `HTTPS_PROXY` and `NO_PROXY` (including
+requests. For remote servers the plugin honours `HTTP_PROXY` or `HTTPS_PROXY` and `NO_PROXY` (including
 lowercase forms and `ALL_PROXY`); proxy URLs must use `http://`. HTTPS uses a CONNECT tunnel. Loopback addresses
 and `localhost` always connect directly. An HTTP proxy can see requests sent to a remote HTTP server.
 

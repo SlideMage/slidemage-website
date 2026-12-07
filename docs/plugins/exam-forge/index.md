@@ -15,7 +15,7 @@ Works with SlideMage &gt;=1.0.
 
 In SlideMage: **Settings → Plugins** or **Help → Plugins…**.
 
-By hand: download [Exam Forge 0.14.1](https://github.com/SlideMage/slidemage-plugin-exam-forge/releases/download/v0.14.1/exam-forge-0.14.1.smplugin) (108 kB), then choose **Settings → Plugins → Install from file…**.
+By hand: download [Exam Forge 0.14.2](https://github.com/SlideMage/slidemage-plugin-exam-forge/releases/download/v0.14.2/exam-forge-0.14.2.smplugin) (203 kB), then choose **Settings → Plugins → Install from file…**.
 
 ## About this plugin
 
@@ -98,11 +98,24 @@ Banks from versions before 0.10.0 are upgraded when written, and older versions 
 
 | Version | SlideMage | Released | Download |
 |---|---|---|---|
+| 0.14.2 | &gt;=1.0 | 2026-12-06 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-exam-forge/releases/download/v0.14.2/exam-forge-0.14.2.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-exam-forge/releases/tag/v0.14.2) |
 | 0.14.1 | &gt;=1.0 | 2026-12-06 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-exam-forge/releases/download/v0.14.1/exam-forge-0.14.1.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-exam-forge/releases/tag/v0.14.1) |
 | 0.14.0 | &gt;=1.0 | 2026-12-06 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-exam-forge/releases/download/v0.14.0/exam-forge-0.14.0.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-exam-forge/releases/tag/v0.14.0) |
 | 0.10.2 | &gt;=0.13.31 | 2026-11-03 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-exam-forge/releases/download/v0.10.2/exam-forge-0.10.2.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-exam-forge/releases/tag/v0.10.2) |
 
 ## Changelog
+
+### v0.14.2
+
+*2026-12-07 · manual slides rewritten*
+
+Exam Forge's slides in the SlideMage manual say what it is for and how to use it, with pictures of its window.
+
+NEW: The three slides about Exam Forge in the SlideMage manual are rewritten.
+- What Exam Forge is for, with a picture of the Questions tab.
+- Writing and reviewing questions, keeping them current, and drafting with AI.
+- From the bank to an exam in the Exam tab, with its picture, and the exports.
+- The pictures come with descriptions for screen readers.
 
 ### v0.14.1
 
@@ -186,7 +199,7 @@ NEW: The HTML pages look calmer.
 One Export menu replaces the three export buttons in the window header.
 
 NEW: Choose a question-bank export from the Export menu.
-- Moodle quiz (XML), Question table (CSV) and Question page (HTML) keep their existing export behavior, confirmations and default question folder.
+- Moodle quiz (XML), Question table (CSV) and Question page (HTML) keep their existing export behaviour, confirmations and default question folder.
 - Each option has a description; an amber Answer key chip marks the table and page. Unavailable options explain why in a tooltip.
 - Use Up, Down and Enter to choose an export, or Escape or click away to close the menu. The hint at the bottom points to the Exam tab for exams.
 

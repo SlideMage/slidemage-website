@@ -86,7 +86,7 @@ A list on a slide is set in the theme's bibliography fonts, which are body size;
 - Authors are listed up to ten, then the first seven and "et al.", as the Manual says.
 - A project's own copy of `SlideMage_citation_chicago.tex` wins over the installed one, which freezes a version.
 
-## License
+## Licence
 
 The TeX file is LPPL-1.3c-or-later; see `LICENSE`.
 

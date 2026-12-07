@@ -9,11 +9,15 @@ Author-year citations and a reference list after APA 7 (7th edition), through bi
 
 Works with SlideMage &gt;=1.3.
 
+## Requirements
+
+- TeX packages: `biblatex-apa` (SlideMage offers to install those that are missing)
+
 ## Installing
 
 In SlideMage: **Settings → Plugins → Citation formats → Add from GitHub…**, and type `SlideMage/slidemage-citation-apa`.
 
-By hand: download [APA 7 1.0.1](https://github.com/SlideMage/slidemage-citation-apa/releases/download/v1.0.1/apa-1.0.1.smcite) (69 kB), then choose **Settings → Plugins → Citation formats → Add from file…**.
+By hand: download [APA 7 1.0.2](https://github.com/SlideMage/slidemage-citation-apa/releases/download/v1.0.2/apa-1.0.2.smcite) (69 kB), then choose **Settings → Plugins → Citation formats → Add from file…**.
 
 ## Using it
 
@@ -89,10 +93,15 @@ The TeX file is LPPL-1.3c-or-later; see `LICENSE`.
 
 | Version | SlideMage | Released | Download |
 |---|---|---|---|
+| 1.0.2 | &gt;=1.3 | 2026-12-06 | [.smcite](https://github.com/SlideMage/slidemage-citation-apa/releases/download/v1.0.2/apa-1.0.2.smcite) · [notes](https://github.com/SlideMage/slidemage-citation-apa/releases/tag/v1.0.2) |
 | 1.0.1 | &gt;=1.3 | 2026-12-06 | [.smcite](https://github.com/SlideMage/slidemage-citation-apa/releases/download/v1.0.1/apa-1.0.1.smcite) · [notes](https://github.com/SlideMage/slidemage-citation-apa/releases/tag/v1.0.1) |
 | 1.0.0 | &gt;=0.13.0 | 2026-11-06 | [.smcite](https://github.com/SlideMage/slidemage-citation-apa/releases/download/v1.0.0/apa-1.0.0.smcite) · [notes](https://github.com/SlideMage/slidemage-citation-apa/releases/tag/v1.0.0) |
 
 ## Changelog
+
+### v1.0.2 (2026-12-07)
+
+The format now declares that it needs biblatex-apa (`needs_tex` in `citation.toml`), so SlideMage checks for it when the format is installed and offers to install it where it is missing. Before, a TeX installation without biblatex-apa only failed when a deck was compiled ("Style 'apa' not found"). A new CI check compiles the format and its manual slides on a minimal TeX Live, through SlideMage's package compile check. The format itself is unchanged.
 
 ### v1.0.1 (2026-12-06)
 

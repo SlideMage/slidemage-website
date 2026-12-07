@@ -41,7 +41,7 @@ Plugins add features to SlideMage. SlideMage works without any of them; install 
     **Needs:** nothing beyond SlideMage  
     **Contacts:** none, nothing leaves your computer
 
-    Version 0.14.1 · SlideMage &gt;=1.0 · by Jürgen Fleiß
+    Version 0.14.2 · SlideMage &gt;=1.0 · by Jürgen Fleiß
 
 -   ![](openai-compatible/icon.svg){ width="40" } **[OpenAI-compatible](openai-compatible/index.md)**
 
@@ -50,7 +50,7 @@ Plugins add features to SlideMage. SlideMage works without any of them; install 
     **Needs:** An API key for your chosen server, unless it runs locally without one  
     **Contacts:** The OpenAI-compatible server you choose
 
-    Version 0.9.1 · SlideMage &gt;=1.0 · by Jürgen Fleiß
+    Version 0.9.2 · SlideMage &gt;=1.0 · by Jürgen Fleiß
 
 </div>
 <!-- catalog:cards:end -->

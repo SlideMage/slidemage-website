@@ -34,7 +34,7 @@ Claude in SlideMage, in two ways. You choose which one SlideMage uses, and can s
 
 **Task buttons on Claude Code.** The task buttons of a slide (translate, update a translation, fix LaTeX, proofread, make concise, better
 title, speaker note, make readable, rewrite and proofread a selection) and of a deck (translate missing slides, update outdated translations, fix
-LaTeX errors, summarize) type a ready prompt into Claude Code's input box. You read it, change it if you like, and send it with Enter yourself:
+LaTeX errors, summarise) type a ready prompt into Claude Code's input box. You read it, change it if you like, and send it with Enter yourself:
 SlideMage never sends it, and one click is one prompt. A button for a deck is one prompt for the whole deck, which names the deck and what
 to do, not a list of slides. If Claude Code is busy or its input box holds text, SlideMage says so and types nothing. Describing images and
 translating their descriptions need the Anthropic API or a Local model.
@@ -93,7 +93,7 @@ Claude Code in the SlideMage panel no longer shows its rotating "Tip:" lines und
 
 *2026-11-13 · every task button types its prompt for Claude Code, with SlideMage v0.16.36*
 
-On Cloud · Claude Code the task buttons of a slide (translate, update translation, fix LaTeX, proofread, make concise, better title, speaker note, make readable, rewrite and proofread selection) and of a deck (translate missing slides, update outdated translations, fix LaTeX errors, summarize) type a ready prompt into Claude Code's input box, one line that names the slide or the deck and the tools to use; you read it and press Enter, SlideMage never sends it. A deck button is one prompt for the whole deck. Translation prompts say "read_guide translation" (the project's form of address and glossary). The image tasks still need Cloud · Anthropic API or Local. Needs SlideMage v0.16.36.
+On Cloud · Claude Code the task buttons of a slide (translate, update translation, fix LaTeX, proofread, make concise, better title, speaker note, make readable, rewrite and proofread selection) and of a deck (translate missing slides, update outdated translations, fix LaTeX errors, summarise) type a ready prompt into Claude Code's input box, one line that names the slide or the deck and the tools to use; you read it and press Enter, SlideMage never sends it. A deck button is one prompt for the whole deck. Translation prompts say "read_guide translation" (the project's form of address and glossary). The image tasks still need Cloud · Anthropic API or Local. Needs SlideMage v0.16.36.
 
 ### v1.4.0
 
@@ -111,7 +111,7 @@ SlideMage no longer starts hidden `claude -p` runs: on Cloud · Claude Code the 
 
 *2026-11-07 · SlideMage's theme values, with SlideMage v0.14.36*
 
-The Claude Code view reads its link color from theme().info instead of the deprecated theme_color("info"), and its gaps and the setup card's padding from the theme's spacing steps (the card's padding is 12 px like SlideMage's cards, was 14). Requires SlideMage v0.14.36.
+The Claude Code view reads its link colour from theme().info instead of the deprecated theme_color("info"), and its gaps and the setup card's padding from the theme's spacing steps (the card's padding is 12 px like SlideMage's cards, was 14). Requires SlideMage v0.14.36.
 
 ### v1.2.1
 

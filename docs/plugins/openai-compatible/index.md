@@ -17,7 +17,7 @@ Works with SlideMage &gt;=1.0.
 
 In SlideMage: **Settings → Plugins** or **Help → Plugins…**.
 
-By hand: download [OpenAI-compatible 0.9.1](https://github.com/SlideMage/slidemage-plugin-openai-compatible/releases/download/v0.9.1/openai-compatible-0.9.1.smplugin) (27 kB), then choose **Settings → Plugins → Install from file…**.
+By hand: download [OpenAI-compatible 0.9.2](https://github.com/SlideMage/slidemage-plugin-openai-compatible/releases/download/v0.9.2/openai-compatible-0.9.2.smplugin) (28 kB), then choose **Settings → Plugins → Install from file…**.
 
 ## About this plugin
 
@@ -45,10 +45,22 @@ Your slides and prompts go to the server you choose, and to any model provider i
 
 | Version | SlideMage | Released | Download |
 |---|---|---|---|
+| 0.9.2 | &gt;=1.0 | 2026-12-06 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-openai-compatible/releases/download/v0.9.2/openai-compatible-0.9.2.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-openai-compatible/releases/tag/v0.9.2) |
 | 0.9.1 | &gt;=1.0 | 2026-12-06 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-openai-compatible/releases/download/v0.9.1/openai-compatible-0.9.1.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-openai-compatible/releases/tag/v0.9.1) |
 | 0.9.0 | &gt;=9.1 | 2026-11-12 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-openai-compatible/releases/download/v0.9.0/openai-compatible-0.9.0.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-openai-compatible/releases/tag/v0.9.0) |
 
 ## Changelog
+
+### v0.9.2
+
+*2026-12-07 · manual slides rewritten*
+
+The plugin's slides in the SlideMage manual say what it is for and how to use it.
+
+NEW: Three slides about the plugin in the SlideMage manual, in place of two.
+- What the plugin is for, what the provider bills and what leaves your computer.
+- Connecting a server and its key once.
+- Choosing a model per task, which models are offered, and working with them.
 
 ### v0.9.1
 

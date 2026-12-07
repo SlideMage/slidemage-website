@@ -314,6 +314,21 @@
       "published": "2026-12-06",
       "sha256": "920aabf642be02037b4406d5c3ffef9a126c5900602e45d916f07f080770c439",
       "size": 110956
+    },
+    "0.14.2": {
+      "first_seen": "2026-12-07",
+      "manifest": {
+        "api_version": 1,
+        "license": "GPL-3.0-or-later",
+        "name": "Exam Forge",
+        "needs": [],
+        "network": [],
+        "requires_slidemage": ">=1.0",
+        "summary": "Exam questions linked to the material you taught, with clearly documented AI use. Review, export, assemble exams."
+      },
+      "published": "2026-12-06",
+      "sha256": "83d80b147c28a9bac16b73e74aa36c6b4267cc33010ed981d9c0a43baf680c93",
+      "size": 208213
     }
   },
   "hello": {
@@ -483,6 +498,25 @@
       "published": "2026-12-06",
       "sha256": "21c06727b2a4e300ebdc2c96495ceb8c63481e1d8e7ab86adb5dbe1283ce207d",
       "size": 27917
+    },
+    "0.9.2": {
+      "first_seen": "2026-12-07",
+      "manifest": {
+        "api_version": 1,
+        "license": "GPL-3.0-or-later",
+        "name": "OpenAI-compatible",
+        "needs": [
+          "An API key for your chosen server, unless it runs locally without one"
+        ],
+        "network": [
+          "The OpenAI-compatible server you choose"
+        ],
+        "requires_slidemage": ">=1.0",
+        "summary": "OpenAI, Mistral, OpenRouter, LM Studio or any other OpenAI-compatible server: your key, your model."
+      },
+      "published": "2026-12-06",
+      "sha256": "e17af307f937817a6e8d972f0dfd091e8eaeee409e0563d1963af43a8edbbead",
+      "size": 28943
     }
   }
 }

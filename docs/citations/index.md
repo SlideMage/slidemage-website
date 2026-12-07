@@ -43,7 +43,7 @@ Or in a single deck, before `\SMUseBibliography`:
 
     [![](apa/preview.png){ loading=lazy }](apa/index.md)
 
-    Version 1.0.1 · SlideMage &gt;=1.3 · by Stefan Palan
+    Version 1.0.2 · SlideMage &gt;=1.3 · by Stefan Palan
 
 -   **[Chicago author-date](chicago/index.md)**
 
