@@ -11,13 +11,13 @@ Works with SlideMage &gt;=1.3.
 
 ## Requirements
 
-- TeX packages: `biblatex-chicago` (SlideMage offers to install those that are missing)
+- TeX packages: `biblatex-chicago`, `xstring` (SlideMage offers to install those that are missing)
 
 ## Installing
 
 In SlideMage: **Settings → Plugins → Citation formats → Add from GitHub…**, and type `SlideMage/slidemage-citation-chicago`.
 
-By hand: download [Chicago author-date 1.0.2](https://github.com/SlideMage/slidemage-citation-chicago/releases/download/v1.0.2/chicago-1.0.2.smcite) (72 kB), then choose **Settings → Plugins → Citation formats → Add from file…**.
+By hand: download [Chicago author-date 1.0.3](https://github.com/SlideMage/slidemage-citation-chicago/releases/download/v1.0.3/chicago-1.0.3.smcite) (72 kB), then choose **Settings → Plugins → Citation formats → Add from file…**.
 
 ## Using it
 
@@ -86,7 +86,7 @@ A list on a slide is set in the theme's bibliography fonts, which are body size;
 - Authors are listed up to ten, then the first seven and "et al.", as the Manual says.
 - A project's own copy of `SlideMage_citation_chicago.tex` wins over the installed one, which freezes a version.
 
-## Licence
+## License
 
 The TeX file is LPPL-1.3c-or-later; see `LICENSE`.
 
@@ -94,11 +94,16 @@ The TeX file is LPPL-1.3c-or-later; see `LICENSE`.
 
 | Version | SlideMage | Released | Download |
 |---|---|---|---|
+| 1.0.3 | &gt;=1.3 | 2026-12-07 | [.smcite](https://github.com/SlideMage/slidemage-citation-chicago/releases/download/v1.0.3/chicago-1.0.3.smcite) · [notes](https://github.com/SlideMage/slidemage-citation-chicago/releases/tag/v1.0.3) |
 | 1.0.2 | &gt;=1.3 | 2026-12-06 | [.smcite](https://github.com/SlideMage/slidemage-citation-chicago/releases/download/v1.0.2/chicago-1.0.2.smcite) · [notes](https://github.com/SlideMage/slidemage-citation-chicago/releases/tag/v1.0.2) |
 | 1.0.1 | &gt;=0.13.0 | 2026-12-03 | [.smcite](https://github.com/SlideMage/slidemage-citation-chicago/releases/download/v1.0.1/chicago-1.0.1.smcite) · [notes](https://github.com/SlideMage/slidemage-citation-chicago/releases/tag/v1.0.1) |
 | 1.0.0 | &gt;=0.13.0 | 2026-11-06 | [.smcite](https://github.com/SlideMage/slidemage-citation-chicago/releases/download/v1.0.0/chicago-1.0.0.smcite) · [notes](https://github.com/SlideMage/slidemage-citation-chicago/releases/tag/v1.0.0) |
 
 ## Changelog
+
+### v1.0.3 (2026-12-07)
+
+The format now also declares xstring (`needs_tex` in `citation.toml`), which biblatex-chicago loads. TeX Live's package manager installs no dependencies, so a TeX installation with biblatex-chicago but without xstring failed only when a deck was compiled; SlideMage now checks for it and offers to install it. A new CI check compiles the format and its manual slides on a minimal TeX Live, through SlideMage's package compile check. The format itself is unchanged.
 
 ### v1.0.2 (2026-12-06)
 

@@ -97,6 +97,32 @@
       "published": "2026-12-06",
       "sha256": "3bd1fd9c9809650d07618d5042a1eae99f02b132e4d9702616f31f4dada2b5dc",
       "size": 74006
+    },
+    "1.0.3": {
+      "first_seen": "2026-12-07",
+      "manifest": {
+        "license": "LPPL-1.3c-or-later",
+        "name": "Chicago author-date",
+        "needs_tex": [
+          {
+            "debian": "texlive-bibtex-extra",
+            "fedora": "texlive-biblatex-chicago",
+            "file": "biblatex-chicago.sty",
+            "package": "biblatex-chicago"
+          },
+          {
+            "debian": "texlive-latex-extra",
+            "fedora": "texlive-xstring",
+            "file": "xstring.sty",
+            "package": "xstring"
+          }
+        ],
+        "requires_slidemage": ">=1.3",
+        "summary": "Author-date citations and a reference list after the Chicago Manual of Style, 17th ed., through biblatex-chicago."
+      },
+      "published": "2026-12-07",
+      "sha256": "3e6f293def780cb2f4e9760558864dbfc4e0e6aa9bd2e09d46ef8b5506195a9a",
+      "size": 74201
     }
   },
   "harvard": {

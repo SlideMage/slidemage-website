@@ -51,7 +51,7 @@ Or in a single deck, before `\SMUseBibliography`:
 
     [![](chicago/preview.png){ loading=lazy }](chicago/index.md)
 
-    Version 1.0.2 · SlideMage &gt;=1.3 · by Stefan Palan
+    Version 1.0.3 · SlideMage &gt;=1.3 · by Stefan Palan
 
 -   **[Harvard](harvard/index.md)**
 
