@@ -17,7 +17,7 @@ Works with SlideMage &gt;=1.3.
 
 In SlideMage: **Settings → Plugins** or **Help → Plugins…**.
 
-By hand: download [Ollama 1.0.4](https://github.com/SlideMage/slidemage-plugin-ollama/releases/download/v1.0.4/ollama-1.0.4.smplugin) (35 kB), then choose **Settings → Plugins → Install from file…**.
+By hand: download [Ollama 1.0.5](https://github.com/SlideMage/slidemage-plugin-ollama/releases/download/v1.0.5/ollama-1.0.5.smplugin) (35 kB), then choose **Settings → Plugins → Install from file…**.
 
 ## About this plugin
 
@@ -34,7 +34,7 @@ address and the models installed there, and updates or deletes them.
 **Privacy.** When the server is on this computer, nothing leaves the computer: the prompts, the slides and the
 answers stay between SlideMage and Ollama. The plugin contacts only the server address you set, and only for the
 requests of the features above and the model list. If you point it at another machine, that machine gets the same
-requests. For remote servers the plugin honours `HTTP_PROXY` or `HTTPS_PROXY` and `NO_PROXY` (including
+requests. For remote servers the plugin honors `HTTP_PROXY` or `HTTPS_PROXY` and `NO_PROXY` (including
 lowercase forms and `ALL_PROXY`); proxy URLs must use `http://`. HTTPS uses a CONNECT tunnel. Loopback addresses
 and `localhost` always connect directly. An HTTP proxy can see requests sent to a remote HTTP server.
 
@@ -45,6 +45,7 @@ and `localhost` always connect directly. An HTTP proxy can see requests sent to 
 
 | Version | SlideMage | Released | Download |
 |---|---|---|---|
+| 1.0.5 | &gt;=1.3 | 2026-12-08 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-ollama/releases/download/v1.0.5/ollama-1.0.5.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-ollama/releases/tag/v1.0.5) |
 | 1.0.4 | &gt;=1.3 | 2026-12-06 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-ollama/releases/download/v1.0.4/ollama-1.0.4.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-ollama/releases/tag/v1.0.4) |
 | 1.0.3 | &gt;=1.0 | 2026-11-28 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-ollama/releases/download/v1.0.3/ollama-1.0.3.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-ollama/releases/tag/v1.0.3) |
 | 1.0.2 | &gt;=9.1 | 2026-11-03 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-ollama/releases/download/v1.0.2/ollama-1.0.2.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-ollama/releases/tag/v1.0.2) |
@@ -52,6 +53,12 @@ and `localhost` always connect directly. An HTTP proxy can see requests sent to 
 | 1.0.0 | &gt;=9.1 | 2026-10-29 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-ollama/releases/download/v1.0.0/ollama-1.0.0.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-ollama/releases/tag/v1.0.0) |
 
 ## Changelog
+
+### v1.0.5
+
+*2026-12-08 · manual slides*
+
+The manual slides ship as versions: their version line no longer ends in "+", so SlideMage's read-only manual no longer shows them as changed; build.py refuses a manual slide with a "+".
 
 ### v1.0.4
 

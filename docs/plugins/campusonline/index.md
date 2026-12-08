@@ -17,7 +17,7 @@ Works with SlideMage &gt;=1.0.
 
 In SlideMage: **Settings → Plugins** or **Help → Plugins…**.
 
-By hand: download [CampusOnline 1.0.4](https://github.com/SlideMage/slidemage-plugin-campusonline/releases/download/v1.0.4/campusonline-1.0.4.smplugin) (34 kB), then choose **Settings → Plugins → Install from file…**.
+By hand: download [CampusOnline 1.0.5](https://github.com/SlideMage/slidemage-plugin-campusonline/releases/download/v1.0.5/campusonline-1.0.5.smplugin) (34 kB), then choose **Settings → Plugins → Install from file…**.
 
 ## About this plugin
 
@@ -42,6 +42,7 @@ background renders read that file and never contact the server.
 
 | Version | SlideMage | Released | Download |
 |---|---|---|---|
+| 1.0.5 | &gt;=1.0 | 2026-12-08 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-campusonline/releases/download/v1.0.5/campusonline-1.0.5.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-campusonline/releases/tag/v1.0.5) |
 | 1.0.4 | &gt;=1.0 | 2026-12-06 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-campusonline/releases/download/v1.0.4/campusonline-1.0.4.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-campusonline/releases/tag/v1.0.4) |
 | 1.0.3 | &gt;=1.0 | 2026-11-28 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-campusonline/releases/download/v1.0.3/campusonline-1.0.3.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-campusonline/releases/tag/v1.0.3) |
 | 1.0.2 | &gt;=9.0 | 2026-11-04 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-campusonline/releases/download/v1.0.2/campusonline-1.0.2.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-campusonline/releases/tag/v1.0.2) |
@@ -49,6 +50,12 @@ background renders read that file and never contact the server.
 | 1.0.0 | &gt;=9.0 | 2026-10-29 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-campusonline/releases/download/v1.0.0/campusonline-1.0.0.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-campusonline/releases/tag/v1.0.0) |
 
 ## Changelog
+
+### v1.0.5
+
+*2026-12-08 · manual slides*
+
+The manual slides ship as versions: their version line no longer ends in "+", so SlideMage's read-only manual no longer shows them as changed; build.py refuses a manual slide with a "+".
 
 ### v1.0.4
 

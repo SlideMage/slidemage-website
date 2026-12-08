@@ -17,7 +17,7 @@ Works with SlideMage &gt;=1.0.
 
 In SlideMage: **Settings → Plugins** or **Help → Plugins…**.
 
-By hand: download [Claude 1.6.2](https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.6.2/claude-1.6.2.smplugin) (58 kB), then choose **Settings → Plugins → Install from file…**.
+By hand: download [Claude 1.6.3](https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.6.3/claude-1.6.3.smplugin) (58 kB), then choose **Settings → Plugins → Install from file…**.
 
 ## About this plugin
 
@@ -34,7 +34,7 @@ Claude in SlideMage, in two ways. You choose which one SlideMage uses, and can s
 
 **Task buttons on Claude Code.** The task buttons of a slide (translate, update a translation, fix LaTeX, proofread, make concise, better
 title, speaker note, make readable, rewrite and proofread a selection) and of a deck (translate missing slides, update outdated translations, fix
-LaTeX errors, summarise) type a ready prompt into Claude Code's input box. You read it, change it if you like, and send it with Enter yourself:
+LaTeX errors, summarize) type a ready prompt into Claude Code's input box. You read it, change it if you like, and send it with Enter yourself:
 SlideMage never sends it, and one click is one prompt. A button for a deck is one prompt for the whole deck, which names the deck and what
 to do, not a list of slides. If Claude Code is busy or its input box holds text, SlideMage says so and types nothing. Describing images and
 translating their descriptions need the Anthropic API or a Local model.
@@ -53,6 +53,7 @@ SlideMage 9.1 or later.
 
 | Version | SlideMage | Released | Download |
 |---|---|---|---|
+| 1.6.3 | &gt;=1.0 | 2026-12-08 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.6.3/claude-1.6.3.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-claude/releases/tag/v1.6.3) |
 | 1.6.2 | &gt;=1.0 | 2026-12-06 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.6.2/claude-1.6.2.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-claude/releases/tag/v1.6.2) |
 | 1.6.1 | &gt;=1.0 | 2026-12-06 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.6.1/claude-1.6.1.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-claude/releases/tag/v1.6.1) |
 | 1.6.0 | &gt;=1.0 | 2026-12-03 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.6.0/claude-1.6.0.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-claude/releases/tag/v1.6.0) |
@@ -64,6 +65,12 @@ SlideMage 9.1 or later.
 | 1.0.0 | &gt;=9.1 | 2026-10-29 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.0.0/claude-1.0.0.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-claude/releases/tag/v1.0.0) |
 
 ## Changelog
+
+### v1.6.3
+
+*2026-12-08 · manual slides*
+
+The manual slides ship as versions: their version line no longer ends in "+", so SlideMage's read-only manual no longer shows them as changed; build.py refuses a manual slide with a "+".
 
 ### v1.6.2
 
@@ -93,7 +100,7 @@ Claude Code in the SlideMage panel no longer shows its rotating "Tip:" lines und
 
 *2026-11-13 · every task button types its prompt for Claude Code, with SlideMage v0.16.36*
 
-On Cloud · Claude Code the task buttons of a slide (translate, update translation, fix LaTeX, proofread, make concise, better title, speaker note, make readable, rewrite and proofread selection) and of a deck (translate missing slides, update outdated translations, fix LaTeX errors, summarise) type a ready prompt into Claude Code's input box, one line that names the slide or the deck and the tools to use; you read it and press Enter, SlideMage never sends it. A deck button is one prompt for the whole deck. Translation prompts say "read_guide translation" (the project's form of address and glossary). The image tasks still need Cloud · Anthropic API or Local. Needs SlideMage v0.16.36.
+On Cloud · Claude Code the task buttons of a slide (translate, update translation, fix LaTeX, proofread, make concise, better title, speaker note, make readable, rewrite and proofread selection) and of a deck (translate missing slides, update outdated translations, fix LaTeX errors, summarize) type a ready prompt into Claude Code's input box, one line that names the slide or the deck and the tools to use; you read it and press Enter, SlideMage never sends it. A deck button is one prompt for the whole deck. Translation prompts say "read_guide translation" (the project's form of address and glossary). The image tasks still need Cloud · Anthropic API or Local. Needs SlideMage v0.16.36.
 
 ### v1.4.0
 
@@ -111,7 +118,7 @@ SlideMage no longer starts hidden `claude -p` runs: on Cloud · Claude Code the 
 
 *2026-11-07 · SlideMage's theme values, with SlideMage v0.14.36*
 
-The Claude Code view reads its link colour from theme().info instead of the deprecated theme_color("info"), and its gaps and the setup card's padding from the theme's spacing steps (the card's padding is 12 px like SlideMage's cards, was 14). Requires SlideMage v0.14.36.
+The Claude Code view reads its link color from theme().info instead of the deprecated theme_color("info"), and its gaps and the setup card's padding from the theme's spacing steps (the card's padding is 12 px like SlideMage's cards, was 14). Requires SlideMage v0.14.36.
 
 ### v1.2.1
 
