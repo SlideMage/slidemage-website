@@ -10,3 +10,10 @@ tools/build_catalog.py:catalogue
 tests/*:"catalogue"
 README.md:"catalogue"
 .github/workflows/build-catalog.yml:"catalogue"
+
+# The extensions' pages, which the catalog build writes from the README and CHANGELOG of each one's latest
+# release: their text is checked in the extension's own repository, and a fix there reaches the page with the
+# next release, never by an edit here. docs/citations/default/ is written by hand, so it is still checked
+# ([!d]: no extension may take the id "default").
+docs/plugins/*/index.md
+docs/citations/[!d]*/index.md
