@@ -3,6 +3,10 @@ name: Build plugin catalog
 on:
   schedule:
     - cron: "17 * * * *"
+  # A plugin's release workflow sends this right after publishing, so the catalog follows within minutes instead
+  # of waiting for the schedule (which GitHub runs only every few hours).
+  repository_dispatch:
+    types: [release-published]
   workflow_dispatch:
     inputs:
       full_check:
