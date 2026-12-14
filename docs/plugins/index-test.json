@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-08T12:56:03Z",
+  "generated": "2026-12-14T10:32:14Z",
   "plugins_page": "https://slidemage.org/plugins/",
   "plugins": [
     {
@@ -20,6 +20,16 @@
         "Anthropic: api.anthropic.com and Claude Code's own connections"
       ],
       "releases": [
+        {
+          "version": "1.6.4",
+          "api_version": 1,
+          "requires_slidemage": ">=1.0",
+          "url": "https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.6.4/claude-1.6.4.smplugin",
+          "sha256": "b8d87614c05836442b7eb06ae8811c6de7a4640e70c555e68d940b5f7de87dd7",
+          "size": 59562,
+          "published": "2026-12-14",
+          "notes_url": "https://github.com/SlideMage/slidemage-plugin-claude/releases/tag/v1.6.4"
+        },
         {
           "version": "1.6.3",
           "api_version": 1,

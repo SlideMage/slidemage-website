@@ -17,7 +17,7 @@ Works with SlideMage &gt;=1.0.
 
 In SlideMage: **Settings → Plugins** or **Help → Plugins…**.
 
-By hand: download [Claude 1.6.3](https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.6.3/claude-1.6.3.smplugin) (58 kB), then choose **Settings → Plugins → Install from file…**.
+By hand: download [Claude 1.6.4](https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.6.4/claude-1.6.4.smplugin) (58 kB), then choose **Settings → Plugins → Install from file…**.
 
 ## About this plugin
 
@@ -53,6 +53,7 @@ SlideMage 9.1 or later.
 
 | Version | SlideMage | Released | Download |
 |---|---|---|---|
+| 1.6.4 | &gt;=1.0 | 2026-12-14 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.6.4/claude-1.6.4.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-claude/releases/tag/v1.6.4) |
 | 1.6.3 | &gt;=1.0 | 2026-12-08 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.6.3/claude-1.6.3.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-claude/releases/tag/v1.6.3) |
 | 1.6.2 | &gt;=1.0 | 2026-12-06 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.6.2/claude-1.6.2.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-claude/releases/tag/v1.6.2) |
 | 1.6.1 | &gt;=1.0 | 2026-12-06 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.6.1/claude-1.6.1.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-claude/releases/tag/v1.6.1) |
@@ -65,6 +66,12 @@ SlideMage 9.1 or later.
 | 1.0.0 | &gt;=9.1 | 2026-10-29 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-claude/releases/download/v1.0.0/claude-1.0.0.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-claude/releases/tag/v1.0.0) |
 
 ## Changelog
+
+### v1.6.4
+
+*2026-12-11 · system libraries for Claude Code on Linux*
+
+In a packaged SlideMage on Linux, Claude Code and the programs it starts use the system's libraries again, not the ones bundled with SlideMage. Before, a hook that runs node (such as the Codex plugin's Stop hook) failed with "version `OPENSSL_3.4.0' not found", because node loaded SlideMage's older libcrypto.
 
 ### v1.6.3
 
