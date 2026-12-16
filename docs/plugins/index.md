@@ -66,14 +66,15 @@ Plugins add features to SlideMage. SlideMage works without any of them; install 
 
 ## Local or cloud AI?
 
-Both AI plugins can be installed at the same time. The **Local | Cloud** switch in SlideMage's assistant
-picks which one is used.
+All three AI plugins can be installed at the same time. The **Local | Cloud** switch in SlideMage's assistant
+picks the side: Local is Ollama; Cloud is Claude or an OpenAI-compatible server, and the ▾ of the switch chooses
+which of the two. The OpenAI-compatible plugin counts as Cloud even if its server runs on your computer.
 
-| | Ollama | Claude |
-|---|---|---|
-| Runs | on your computer | in the cloud |
-| You need | Ollama installed and a capable computer | Claude Code, or an Anthropic API key |
-| Your slides | never leave your computer | are sent to Anthropic |
+| | Ollama | Claude | OpenAI-compatible |
+|---|---|---|---|
+| Runs | on your computer | in the cloud | on the server you choose |
+| You need | Ollama installed and a capable computer | Claude Code, or an Anthropic API key | an API key, unless your server runs locally without one |
+| Your slides | never leave your computer | are sent to Anthropic | are sent to that server, and to any model provider it routes them to |
 
 ## Installing a plugin
 
