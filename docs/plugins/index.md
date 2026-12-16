@@ -68,7 +68,10 @@ Plugins add features to SlideMage. SlideMage works without any of them; install 
 
 All three AI plugins can be installed at the same time. The **Local | Cloud** switch in SlideMage's assistant
 picks the side: Local is Ollama; Cloud is Claude or an OpenAI-compatible server, and the ▾ of the switch chooses
-which of the two. The OpenAI-compatible plugin counts as Cloud even if its server runs on your computer.
+which of the two.
+
+Note: The OpenAI-compatible plugin is listed as Cloud even if its server runs on your computer. In that case no
+data leaves your computer, as long as the server runs the model itself and does not forward requests elsewhere.
 
 | | Ollama | Claude | OpenAI-compatible |
 |---|---|---|---|
