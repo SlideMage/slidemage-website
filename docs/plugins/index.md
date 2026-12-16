@@ -52,6 +52,15 @@ Plugins add features to SlideMage. SlideMage works without any of them; install 
 
     Version 0.9.2 · SlideMage &gt;=1.0 · by Jürgen Fleiß
 
+-   ![](tikz-draw/icon.svg){ width="40" } **[TikZ drawing](tikz-draw/index.md)**
+
+    Draw shapes, arrows and text on the slide preview; the slide gets plain TikZ you can edit by hand.
+
+    **Needs:** nothing beyond SlideMage  
+    **Contacts:** none, nothing leaves your computer
+
+    Version 1.0.0 · SlideMage &gt;=1.2 · by Stefan Palan
+
 </div>
 <!-- catalog:cards:end -->
 

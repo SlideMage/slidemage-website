@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-14T10:32:14Z",
+  "generated": "2026-12-16T12:36:44Z",
   "plugins_page": "https://slidemage.org/plugins/",
   "plugins": [
     {
@@ -391,6 +391,31 @@
           "size": 25515,
           "published": "2026-11-12",
           "notes_url": "https://github.com/SlideMage/slidemage-plugin-openai-compatible/releases/tag/v0.9.0"
+        }
+      ]
+    },
+    {
+      "id": "tikz-draw",
+      "name": "TikZ drawing",
+      "summary": "Draw shapes, arrows and text on the slide preview; the slide gets plain TikZ you can edit by hand.",
+      "homepage": "https://slidemage.org/plugins/tikz-draw/",
+      "source": "https://github.com/SlideMage/slidemage-plugin-tikz-draw",
+      "icon": "https://slidemage.org/plugins/tikz-draw/icon.svg",
+      "license": "GPL-3.0-or-later",
+      "maintainer": "Stefan Palan",
+      "recommended": false,
+      "needs": [],
+      "network": [],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "api_version": 1,
+          "requires_slidemage": ">=1.2",
+          "url": "https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/download/v1.0.0/tikz-draw-1.0.0.smplugin",
+          "sha256": "c236ca481c05e025e38474e4640a51d4a9b53bad13b4576e57c7958cd1198a68",
+          "size": 250038,
+          "published": "2026-12-16",
+          "notes_url": "https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/tag/v1.0.0"
         }
       ]
     }
