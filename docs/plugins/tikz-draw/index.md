@@ -15,7 +15,7 @@ Works with SlideMage &gt;=1.2.
 
 In SlideMage: **Settings → Plugins** or **Help → Plugins…**.
 
-By hand: download [TikZ drawing 1.0.0](https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/download/v1.0.0/tikz-draw-1.0.0.smplugin) (244 kB), then choose **Settings → Plugins → Install from file…**.
+By hand: download [TikZ drawing 1.0.1](https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/download/v1.0.1/tikz-draw-1.0.1.smplugin) (246 kB), then choose **Settings → Plugins → Install from file…**.
 
 ## About this plugin
 
@@ -190,9 +190,16 @@ the new render after each change and pinning to words 1.2.2-beta.2.
 
 | Version | SlideMage | Released | Download |
 |---|---|---|---|
+| 1.0.1 | &gt;=1.2 | 2026-12-18 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/download/v1.0.1/tikz-draw-1.0.1.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/tag/v1.0.1) |
 | 1.0.0 | &gt;=1.2 | 2026-12-16 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/download/v1.0.0/tikz-draw-1.0.0.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/tag/v1.0.0) |
 
 ## Changelog
+
+### v1.0.1
+
+*2026-12-18 · patch*
+
+Three fixes. Resizing a shape until its edge came close to its own text no longer pins the edge to that text. When a frame's `\end{...}` shares its line with other text, the drawing now goes inside the frame instead of after it (a drawing already placed after it moves back in the next time it is edited). If another program holds the clipboard, Ctrl+X no longer deletes the shapes without copying them: they stay, and a message says so.
 
 ### v1.0.0
 

@@ -59,7 +59,7 @@ Plugins add features to SlideMage. SlideMage works without any of them; install 
     **Needs:** nothing beyond SlideMage  
     **Contacts:** none, nothing leaves your computer
 
-    Version 1.0.0 · SlideMage &gt;=1.2 · by Stefan Palan
+    Version 1.0.1 · SlideMage &gt;=1.2 · by Stefan Palan
 
 </div>
 <!-- catalog:cards:end -->
