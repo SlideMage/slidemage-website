@@ -625,6 +625,21 @@
       "published": "2026-12-18",
       "sha256": "e8950e734233c9bcfbe3418066b05f432b347156facc3a0a4560b66c95b4c447",
       "size": 251439
+    },
+    "1.0.2": {
+      "first_seen": "2026-12-20",
+      "manifest": {
+        "api_version": 1,
+        "license": "GPL-3.0-or-later",
+        "name": "TikZ drawing",
+        "needs": [],
+        "network": [],
+        "requires_slidemage": ">=1.2",
+        "summary": "Draw shapes, arrows and text on the slide preview; the slide gets plain TikZ you can edit by hand."
+      },
+      "published": "2026-12-20",
+      "sha256": "861a44c2d01ce51d6c1ddf4f6af1abc7951e412ab61732f572106b8295f4c43b",
+      "size": 254386
     }
   }
 }

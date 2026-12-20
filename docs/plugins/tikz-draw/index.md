@@ -15,7 +15,7 @@ Works with SlideMage &gt;=1.2.
 
 In SlideMage: **Settings → Plugins** or **Help → Plugins…**.
 
-By hand: download [TikZ drawing 1.0.1](https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/download/v1.0.1/tikz-draw-1.0.1.smplugin) (246 kB), then choose **Settings → Plugins → Install from file…**.
+By hand: download [TikZ drawing 1.0.2](https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/download/v1.0.2/tikz-draw-1.0.2.smplugin) (248 kB), then choose **Settings → Plugins → Install from file…**.
 
 ## About this plugin
 
@@ -136,6 +136,17 @@ an example of what it draws, style and steps, pinning, and turning, arranging an
   pins it while pinning is off). Shift never pins. While a fresh render's words are still being read, a note beside
   the pointer says pinning has to wait.
   Needs SlideMage 1.2.2-beta.2 or later (the page's words).
+- **Pinned to images** (SlideMage 1.3.7 or later): while you drag a line's or block arrow's end, or a rectangle's or
+  ellipse's handle, the corners, side middles and center of the slide's images show as small rings. Drop it within
+  2.5 mm of one and it is pinned there: when the image moves or changes its size, the shape follows. Anywhere else in
+  an image the end stays free, so an arrow can point at a part of a chart. Works for images placed with
+  `\includegraphics` (also inside a TikZ node), which the plugin wraps as `\SMTikzword{tdw1}{\includegraphics...}`, and
+  with `\cornerfigure`, `\fitfigure` and `besidefigure`, which get `node={name=tdw1}` among their options; the name goes
+  once nothing is pinned to the image any more. Not for images placed by `\sectionfigure` or `sideimageframe`, logos,
+  and several images of exactly the same size of which a reveal step shows only some. A first end pinned to an image
+  stops 1 mm short of it, also a block arrow's; Gap at pinned ends in the right-click menu changes that. A block
+  arrow's gap is written with calc, `\p1 = ($ (tdw1.east) !1mm! (tdw2.west) $)`. A word under the pointer wins over an
+  image's ring, a shape's point over both.
 - **Ends pinned to other shapes:** while you drag a line's or block arrow's end, the points of the other shapes show
   as small rings: a rectangle's, ellipse's or text's corners, side middles and center, a line's or block arrow's
   ends and middle. Drop the end within 2.5 mm of one and it is pinned there (the ring fills): when that shape moves or is
@@ -147,7 +158,8 @@ an example of what it draws, style and steps, pinning, and turning, arranging an
   is drawn, so a pinned shape is kept after the shapes it is pinned to in the drawing order, and on no reveal step
   they are not drawn on. Deleting a shape frees the ends pinned to it where they were; a shape cannot be pinned to one
   that is (through others) pinned to it. Pinning to words takes second place: a shape's point near the end wins. The
-  pin button, Ctrl and Shift work as for words. A rectangle's or ellipse's own handles pin only to words.
+  pin button, Ctrl and Shift work as for words. A rectangle's or ellipse's own handles pin only to words and
+  images.
 - **Slides with pauses:** when `\pause` or `\conditionalpause[...]` comes before the drawing, its block starts with
   `\onslide<1->`, so its shapes show on every step, in place (without it, the drawing after the pauses showed only on
   the last step); each shape's own steps (Shown on steps) still apply. A line pinned to a word after pauses shows from
@@ -190,10 +202,17 @@ the new render after each change and pinning to words 1.2.2-beta.2.
 
 | Version | SlideMage | Released | Download |
 |---|---|---|---|
+| 1.0.2 | &gt;=1.2 | 2026-12-20 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/download/v1.0.2/tikz-draw-1.0.2.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/tag/v1.0.2) |
 | 1.0.1 | &gt;=1.2 | 2026-12-18 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/download/v1.0.1/tikz-draw-1.0.1.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/tag/v1.0.1) |
 | 1.0.0 | &gt;=1.2 | 2026-12-16 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/download/v1.0.0/tikz-draw-1.0.0.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/tag/v1.0.0) |
 
 ## Changelog
+
+### v1.0.2
+
+*2026-12-20 · patch*
+
+Pin shapes to images. While you drag an end of a line or block arrow, or a handle of a rectangle or ellipse, the slide's images show rings at their corners, side middles and center; drop it on one, and the shape follows when the image moves or changes size. Dropped anywhere else in an image, it stays free, so an arrow can point at part of a chart. Block arrows have Gap at pinned ends in the right-click menu too, and an end first pinned to an image stops 1 mm short of it. Pinning to images needs SlideMage 1.3.7; on older versions images show no rings and the rest works as before. Images placed by `\sectionfigure` or `sideimageframe` cannot be pinned to.
 
 ### v1.0.1
 
