@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-20T13:20:03Z",
+  "generated": "2026-12-22T16:46:34Z",
   "plugins_page": "https://slidemage.org/plugins/",
   "plugins": [
     {
@@ -407,6 +407,26 @@
       "needs": [],
       "network": [],
       "releases": [
+        {
+          "version": "1.0.4",
+          "api_version": 1,
+          "requires_slidemage": ">=1.2",
+          "url": "https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/download/v1.0.4/tikz-draw-1.0.4.smplugin",
+          "sha256": "3ea08a2942dee15d143e019eb5e6e995dc103a45714438f3c65dfa3c4f11cdd1",
+          "size": 257518,
+          "published": "2026-12-22",
+          "notes_url": "https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/tag/v1.0.4"
+        },
+        {
+          "version": "1.0.3",
+          "api_version": 1,
+          "requires_slidemage": ">=1.2",
+          "url": "https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/download/v1.0.3/tikz-draw-1.0.3.smplugin",
+          "sha256": "d30854908e4dd80f03aa05181e6d6c51b64518f605fed7328b8ce6f0cef1e614",
+          "size": 255671,
+          "published": "2026-12-22",
+          "notes_url": "https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/tag/v1.0.3"
+        },
         {
           "version": "1.0.2",
           "api_version": 1,

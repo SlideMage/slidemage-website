@@ -15,7 +15,7 @@ Works with SlideMage &gt;=1.2.
 
 In SlideMage: **Settings → Plugins** or **Help → Plugins…**.
 
-By hand: download [TikZ drawing 1.0.2](https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/download/v1.0.2/tikz-draw-1.0.2.smplugin) (248 kB), then choose **Settings → Plugins → Install from file…**.
+By hand: download [TikZ drawing 1.0.4](https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/download/v1.0.4/tikz-draw-1.0.4.smplugin) (251 kB), then choose **Settings → Plugins → Install from file…**.
 
 ## About this plugin
 
@@ -156,8 +156,9 @@ an example of what it draws, style and steps, pinning, and turning, arranging an
   the node's corners, so the line meets the text where TikZ sets it: `\node[align=center] (tds1) at (60,40) &#123;...&#125;
   (tds1.north west) coordinate (tds1-a) (tds1.south east) coordinate (tds1-b);`. TikZ knows a coordinate only once its shape
   is drawn, so a pinned shape is kept after the shapes it is pinned to in the drawing order, and on no reveal step
-  they are not drawn on. Deleting a shape frees the ends pinned to it where they were; a shape cannot be pinned to one
-  that is (through others) pinned to it. Pinning to words takes second place: a shape's point near the end wins. The
+  they are not drawn on. The same goes for a word in another shape's text or label. Deleting a shape frees the ends pinned to it where they were; a shape cannot be pinned to one
+  that is (through others) pinned to it, or to a word of its text: a note beside the pointer says so, and the end is
+  placed freely. Pinning to words takes second place: a shape's point near the end wins. The
   pin button, Ctrl and Shift work as for words. A rectangle's or ellipse's own handles pin only to words and
   images.
 - **Slides with pauses:** when `\pause` or `\conditionalpause[...]` comes before the drawing, its block starts with
@@ -202,11 +203,25 @@ the new render after each change and pinning to words 1.2.2-beta.2.
 
 | Version | SlideMage | Released | Download |
 |---|---|---|---|
+| 1.0.4 | &gt;=1.2 | 2026-12-22 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/download/v1.0.4/tikz-draw-1.0.4.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/tag/v1.0.4) |
+| 1.0.3 | &gt;=1.2 | 2026-12-22 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/download/v1.0.3/tikz-draw-1.0.3.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/tag/v1.0.3) |
 | 1.0.2 | &gt;=1.2 | 2026-12-20 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/download/v1.0.2/tikz-draw-1.0.2.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/tag/v1.0.2) |
 | 1.0.1 | &gt;=1.2 | 2026-12-18 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/download/v1.0.1/tikz-draw-1.0.1.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/tag/v1.0.1) |
 | 1.0.0 | &gt;=1.2 | 2026-12-16 | [.smplugin](https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/download/v1.0.0/tikz-draw-1.0.0.smplugin) · [notes](https://github.com/SlideMage/slidemage-plugin-tikz-draw/releases/tag/v1.0.0) |
 
 ## Changelog
+
+### v1.0.4
+
+*2026-12-22 · patch*
+
+A shape pinned to a word in another shape's text no longer stops the slide from compiling ("No shape named `tdw1' is known"): it is now written after that text, as for pins to a shape's points. A drawing that already has the wrong order is put right the next time you change it. If you drag an end onto a shape that is already pinned to the one you are dragging, directly or through others, a note beside the pointer now says that it cannot be pinned there; the end is placed freely.
+
+### v1.0.3
+
+*2026-12-22 · patch*
+
+Two fixes. A new drawing no longer moves the slide's content: before, on slides whose content ends in text or a picture in a line of text (centered slides and figure slides above all), the image could shift by several points, or a source line disappear. Drawings already on your slides keep their form; if one shifts its slide, cut all its shapes and paste them again. A slide with a comment that starts like the drawing's own (the plugin's manual slides have one) is no longer refused as changed by hand too much. Update the plugin on every computer you use: older versions refuse to edit a drawing made with this one.
 
 ### v1.0.2
 
